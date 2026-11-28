@@ -2,7 +2,7 @@
 title: "Levitation: JWT Algorithm Confusion"
 published: 2026-11-13
 description: "A JWT verifier accepted an HMAC signature made with its public RSA key and trusted a forged role claim."
-category: Web
+category: PointOverFlowCTF 2026
 tags: [Web Security, JWT, Authentication]
 image: "/assets/writeups/poctf/the-apparatus-levitation.png"
 lang: en

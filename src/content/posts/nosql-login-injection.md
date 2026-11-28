@@ -2,7 +2,7 @@
 title: "No Structure Required: NoSQL Injection"
 published: 2026-11-13
 description: "JSON operators bypassed a document-store login and an unrestricted collection selector exposed challenge data."
-category: Web
+category: PointOverFlowCTF 2026
 tags: [Web Security, NoSQL, Authentication]
 image: "/assets/writeups/poctf/no-structure-required.png"
 lang: en

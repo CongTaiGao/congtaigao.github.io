@@ -2,7 +2,7 @@
 title: "Between the Lines: HTTP Request Smuggling"
 published: 2026-11-13
 description: "A CL.TE parser mismatch let a request pass the proxy ACL and reach a restricted backend route."
-category: Web
+category: PointOverFlowCTF 2026
 tags: [Web Security, HTTP, Request Smuggling]
 image: "/assets/writeups/poctf/between-the-lines.png"
 lang: en

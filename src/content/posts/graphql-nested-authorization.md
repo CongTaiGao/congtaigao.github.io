@@ -2,7 +2,7 @@
 title: "Shape of Query: GraphQL Authorization Bypass"
 published: 2026-11-13
 description: "Nested GraphQL resolvers exposed a restricted account and a private field through a team relationship."
-category: Web
+category: PointOverFlowCTF 2026
 tags: [Web Security, GraphQL, Authorization]
 image: "/assets/writeups/poctf/the-shape-of-a-query.png"
 lang: en

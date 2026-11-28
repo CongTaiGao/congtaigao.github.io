@@ -2,7 +2,7 @@
 title: "The State of Trust: Predictable OAuth State"
 published: 2026-11-16
 description: "A timestamp-derived OAuth state and an unbound user identifier allowed an administrator callback to be forged."
-category: Web
+category: PointOverFlowCTF 2026
 tags: [Web Security, OAuth, Authentication]
 image: "/assets/writeups/poctf/the-state-of-trust.png"
 lang: en

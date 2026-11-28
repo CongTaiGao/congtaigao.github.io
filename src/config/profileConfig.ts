@@ -10,10 +10,5 @@ export const profileConfig: ProfileConfig = {
 			icon: "fa7-brands:github",
 			url: "https://github.com/CongTaiGao",
 		},
-		{
-			name: "Email",
-			icon: "material-symbols:mail",
-			url: "mailto:caothongthai1963@gmail.com",
-		},
 	],
 };

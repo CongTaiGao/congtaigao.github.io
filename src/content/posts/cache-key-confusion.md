@@ -2,7 +2,7 @@
 title: "The Poisoned Well: Web Cache Poisoning"
 published: 2026-11-08
 description: "A cache key that ignored a request header let an attacker poison canonical metadata for later visitors."
-category: Web
+category: PointOverFlowCTF 2026
 tags: [Web Security, Cache Poisoning, HTTP]
 image: "/assets/writeups/poctf/the-poisoned-well.png"
 lang: en

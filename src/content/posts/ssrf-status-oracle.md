@@ -2,7 +2,7 @@
 title: "The Logic Inside: SSRF and a Status Oracle"
 published: 2026-11-13
 description: "An alternate IPv4 representation bypassed a hostname filter and exposed an internal status oracle."
-category: Web
+category: PointOverFlowCTF 2026
 tags: [Web Security, SSRF, Input Validation]
 image: "/assets/writeups/poctf/the-logic-inside.png"
 lang: en

@@ -2,7 +2,7 @@
 title: "The Interior Route: SSRF to Cloud Metadata"
 published: 2026-11-13
 description: "A URL preview endpoint reached the cloud metadata service and exposed the challenge's answer in its response."
-category: Web
+category: PointOverFlowCTF 2026
 tags: [Web Security, SSRF, Cloud Security]
 image: "/assets/writeups/poctf/the-interior-route.png"
 lang: en
