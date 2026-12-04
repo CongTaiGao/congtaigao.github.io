@@ -100,14 +100,12 @@ const logoWebpSrc = hasLogoPngFallback
 				{/* 使用navbarTitle配置或默认配置 */}
                 {siteConfig.navbarTitle ? (
                     siteConfig.navbarTitle.mode === "logo" ? (
-                        hasLogoPngFallback ? (
-                            <picture>
+                        <picture>
+                            {hasLogoPngFallback && (
                                 <source srcset={logoWebpSrc} type="image/webp" />
-                                <img src={logoSrc} alt={siteConfig.navbarTitle.text} class="h-[2.5rem] md:h-[3.25rem] md:[.enable-banner_&]:h-[2.5rem] md:[.enable-banner_&]:group-[.scrolled]:h-[3.25rem] max-w-full object-contain transition-all duration-300" loading="lazy" />
-                            </picture>
-                        ) : (
-                            <img src={logoSrc} alt={siteConfig.navbarTitle.text} class="h-[2.5rem] md:h-[3.25rem] md:[.enable-banner_&]:h-[2.5rem] md:[.enable-banner_&]:group-[.scrolled]:h-[3.25rem] max-w-full object-contain transition-all duration-300" loading="lazy" />
-                        )
+                            )}
+                            <img src={logoSrc} alt={siteConfig.navbarTitle.text} class="h-7 w-auto max-w-full object-contain md:h-8" loading="lazy" />
+                        </picture>
                     ) : (
                         <>
                             {iconSrc && (

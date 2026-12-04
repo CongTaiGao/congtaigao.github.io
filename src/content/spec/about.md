@@ -1,8 +1,8 @@
 Hi! I'm Po, and my real name is Cao Thong Thai. I'm a final-year student in Computer Networks and Data Communications at Ton Duc Thang University.
 
-## Security Focus
+## Cybersecurity Interests
 
-I am pursuing a path in cybersecurity, with web security as my primary focus. I enjoy understanding how web applications work, finding vulnerabilities, and documenting practical lessons from security challenges.
+I'm pursuing a career in cybersecurity. I enjoy learning how systems work, understanding how vulnerabilities arise, and documenting what I learn from security challenges.
 
 ## Learning and Activities
 
