@@ -1,5 +1,4 @@
 import type { SiteConfig } from "../types/config";
-import { profileConfig } from "./profileConfig";
 
 // 定义站点语言
 const SITE_LANG = "en"; // 语言代码，例如：'en', 'zh_CN', 'ja' 等。
@@ -34,12 +33,11 @@ export const siteConfig: SiteConfig = {
 	// 顶栏标题配置
 	navbarTitle: {
 		// 显示模式："text-icon" 显示图标+文本，"logo" 仅显示Logo
-		mode: "text-icon",
+		mode: "logo",
 		// 顶栏标题文本
 		text: "Po",
-		icon: profileConfig.avatar,
 		// 网站Logo图片路径
-		logo: "assets/po/mark.png",
+		logo: "/assets/po/po-wordmark.webp",
 	},
 
 	// 旧版页面自动缩放配置。默认关闭，页面尺寸优先交由响应式布局处理。
@@ -120,7 +118,7 @@ export const siteConfig: SiteConfig = {
 	},
 
 	banner: {
-		src: "/assets/po/skyline.png",
+		src: "/assets/po/blue-horizon.png",
 
 		position: "center", // 等同于 object-position，仅支持 'top', 'center', 'bottom'。默认为 'center'
 
@@ -151,7 +149,7 @@ export const siteConfig: SiteConfig = {
 			title: "> Po's blog",
 			subtitle: [
 				"My write-ups and projects",
-				"人工知能は頼れる支援役ですが、安全な活用は依然として課題です。",
+				"Hi!",
 				"80 79 123 68 51 99 95 116 48 95 52 115 99 125",
 			],
 			typewriter: {
@@ -184,7 +182,7 @@ export const siteConfig: SiteConfig = {
 	},
 	showCoverInContent: true, // 在文章内容页显示文章封面
 	generateOgImages: false, // 启用生成OpenGraph图片功能,注意开启后要渲染很长时间，不建议本地调试的时候开启
-	favicon: [{ src: "/assets/po/favicon.png", sizes: "128x128" }],
+	favicon: [{ src: "/assets/po/p-favicon.png", sizes: "128x128" }],
 
 	showLastModified: false, // 控制"上次编辑"卡片显示的开关
 	pageProgressBar: {

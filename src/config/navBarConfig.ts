@@ -7,6 +7,5 @@ export const navBarConfig: NavBarConfig = {
 		LinkPreset.About,
 		LinkPreset.Projects,
 		LinkPreset.Skills,
-		LinkPreset.AITools,
 	],
 };
