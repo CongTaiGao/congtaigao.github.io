@@ -7,12 +7,24 @@ image_alt = "The Roast of the Month Club homepage."
 
 [[sections]]
 heading = "Challenge"
-text = "A public coffee recipe site listed recipes and community uploads. Some records were intended to be private."
+text = "The coffee site presented public recipes and a Community Uploads section. A public recipe linked to a review, giving context for how the site connected reviews with recipes."
 
 [[sections]]
-heading = "Finding and result"
-text = "I followed the relationship between a review and its recipe and found that the recipe access path did not enforce the same privacy boundary. The checker accepted the challenge result."
+heading = "Reviewing public content"
+text = "I began with the homepage's Recipes and Community Uploads links. A public recipe included a link to a review, which showed me that reviews and recipes were separate but related objects. I used that ordinary content to understand what the application considered publicly visible.\n\nA community upload then pointed to a staff judging review described as private, even though its content was accessible."
 
 [[sections]]
-heading = "Defensive lessons"
-text = "Check permissions for every requested object and associated record. Unpredictable identifiers can reduce guessing, but they do not replace authorization checks."
+heading = "Analysis"
+text = "A community upload linked to a staff judging review described as private, but the review could be viewed without the corresponding authorization. That review disclosed an identifier for a private recipe. The associated recipe access path also lacked the necessary object-level permission check."
+
+[[sections]]
+heading = "Following the privacy boundary"
+text = "The review exposed an identifier for a related private recipe. The recipe endpoint returned that record without applying an appropriate authorization check, and the record contained the flag. The checker accepted the result.\n\nI treated the review exposure and the recipe access as two observations: hiding one link would not prove that the private recipe itself was protected."
+
+[[sections]]
+heading = "Result"
+text = "The private recipe returned the challenge flag and the checker accepted it. The two observations showed that both the review and the recipe needed independent access checks; the issue was not limited to discovering an identifier."
+
+[[sections]]
+heading = "Defensive takeaways"
+text = "Enforce server-side authorization for every review and recipe. Avoid exposing identifiers for private content unnecessarily, but do not treat an unpredictable identifier as a substitute for an access-control decision."

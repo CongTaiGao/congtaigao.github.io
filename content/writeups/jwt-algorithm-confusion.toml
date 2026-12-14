@@ -7,9 +7,25 @@ image = "assets/writeups/poctf/the-apparatus-levitation.png"
 image_alt = "The Apparatus, Levitation challenge briefing."
 
 [[sections]]
-heading = "Finding"
-text = "The service trusted claims after validating a token under a different signing method than intended. Role-based authorization inherited that mistake because it relied on the verifier’s result."
+heading = "Context"
+text = "The portal issued a signed session token with a limited role and published an RSA public key. A protected transcript required a higher role. The key appeared in a public key set, allowing clients to verify signatures without knowing any private key."
 
 [[sections]]
-heading = "Defensive lessons"
-text = "Pin the permitted algorithm and key type in service configuration. Reject tokens outside that policy and verify issuer, audience, and expiration before trusting claims."
+heading = "My baseline"
+text = "I began with the normal session issued to a lower-privilege account. The application published the corresponding RSA public key in a key set and a PEM representation. The protected transcript returned a restricted response for the normal role, which established the authorization decision I needed to compare against.\n\nThe key identifier selected the public key, but it did not by itself establish which verification algorithm was safe to use with that key."
+
+[[sections]]
+heading = "Analysis"
+text = "I examined the session's algorithm and key metadata and compared them with the verifier's behavior. The verifier allowed the token header to influence the verification method and reused the same key material in an incompatible context. It then accepted a token whose role claim differed from the original session."
+
+[[sections]]
+heading = "What I concluded"
+text = "The verifier's behavior showed that it accepted an algorithm choice supplied by the token instead of enforcing the expected association between key type and algorithm. The elevated transcript demonstrated an authorization impact in the lab. I would check both verification configuration and how role claims are mapped to application permissions; correcting only the display of the transcript would leave the underlying trust decision unresolved."
+
+[[sections]]
+heading = "Result and significance"
+text = "The lab returned the higher-privilege transcript after accepting the altered token. The result illustrates that a valid-looking signature check is insufficient when the verifier does not bind the allowed algorithm to its key and trust model."
+
+[[sections]]
+heading = "Defensive takeaways"
+text = "Pin accepted algorithms in server configuration and bind each key to its intended type and use. Validate issuer, audience, and expiry, and apply server-side authorization before accepting a role claim. Session and challenge values are omitted."

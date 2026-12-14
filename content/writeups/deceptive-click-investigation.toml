@@ -7,13 +7,25 @@ image = "assets/writeups/deceptive-click.svg"
 image_alt = "Diagram showing the investigation timeline from a lure to file staging."
 
 [[sections]]
-heading = "Evidence"
-text = "I organized the evidence around the browser event, then correlated the time and device with proxy and endpoint records. Process telemetry indicated that code ran in a different process than the initial download would suggest. Kerberos records pointed to a database service, and file-server logs later showed a service identity creating an archive."
+heading = "Case context"
+text = "This Google SecOps lab began with a browser-related lure that led to a suspicious download. The goal was to reconstruct what happened across the workstation, identity events, and a file server, while distinguishing case evidence from background threat intelligence."
 
 [[sections]]
-heading = "Assessment"
-text = "Together the records support a chain from the lure to execution and data staging. An archive on a file server is evidence of staging. It cannot by itself establish that the data left the environment."
+heading = "Reading the initial events"
+text = "I used the case's asset context to narrow SIEM Search to the relevant workstation and time window. The proxy log distinguished the page that referred the browser from the host that supplied the download. Keeping those roles separate prevented me from assigning the download to the wrong part of the network record.\n\nI treated the threat-intelligence material as a hypothesis about the lure, then looked for endpoint and proxy events that supported the timeline for this specific lab."
 
 [[sections]]
-heading = "Defensive lessons"
-text = "Capture download and process ancestry together, and correlate archive creation with egress events. Review service identities when their database or file-server activity deviates from the jobs they normally run."
+heading = "Investigation"
+text = "I used the security case and asset context to pivot into SIEM Search. Proxy records distinguished the referring page from the host that supplied the download. Endpoint process and module events were then correlated by time and host. For process injection, I distinguished the source process from the target process so that the injector was not mistaken for the affected process."
+
+[[sections]]
+heading = "Correlating host activity"
+text = "I inspected process and module activity around the execution and checked which process was the source and which was the target of injection. The Windows Security event contained a service principal name that pointed me toward a database service. From there I checked later logon, process, and file events on the file server, where a service identity created an archive. An archive establishes staging in the observed timeline; it does not by itself prove exfiltration."
+
+[[sections]]
+heading = "Evidence and confidence"
+text = "Kerberos service-ticket events pointed to a database service, providing a pivot to later logon and process activity on a file server. File events showed an archive created by a service identity after the earlier activity. Together these records support a timeline from the lure through execution and staging. One endpoint-hostname answer in the original notes was not confirmed by the checker, so it remains unasserted."
+
+[[sections]]
+heading = "Defensive takeaways"
+text = "Correlate browser, proxy, process, authentication, and file events before drawing a conclusion. Monitor unexpected script execution, suspicious process injection, unusual service-account logons, and archive creation. The public account excludes raw identifiers and account information."

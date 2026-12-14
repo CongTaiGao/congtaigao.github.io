@@ -7,9 +7,25 @@ image = "assets/writeups/n0v4ctf-2026/online-greeting-cards-brief.png"
 image_alt = "The Send a Wish greeting card form."
 
 [[sections]]
-heading = "Finding"
-text = "The preview evaluated parts of a greeting rather than preserving the submitted text. A keyword filter rejected some input, but did not change how the application passed user content to the renderer."
+heading = "Challenge"
+text = "The site generated a personalized greeting-card preview from a recipient name and message. The preview workflow also used a keyword filter, which was relevant to how input was handled."
 
 [[sections]]
-heading = "Defensive lessons"
-text = "Render a fixed template and supply the greeting as an escaped value. Add a regression test that template-like text is displayed literally and that the rendering context exposes only the data the preview needs."
+heading = "Following the preview"
+text = "I started with the form's intended behavior: accept a recipient and a greeting, then display those values on a card. A simple expression in the message was evaluated in the preview rather than shown as the literal text I entered. That observation identified a template-rendering boundary in a feature that initially looked like text substitution.\n\nThe application did reject some input through a keyword filter, so I recorded the filter behavior separately from the renderer's behavior."
+
+[[sections]]
+heading = "Analysis"
+text = "A simple expression entered in the message was evaluated in the preview rather than displayed as plain text. Other input was blocked by the filter, but the renderer still treated user-controlled text as template source. The accepted solve showed that this rendering context could expose information available to the application."
+
+[[sections]]
+heading = "Why I considered it a vulnerability"
+text = "The filter affected which text was accepted, but the preview continued to interpret user-controlled content as template source. The lab result showed that the renderer could expose content readable by the application, and the generated card displayed the flag. The accepted checker result supports the outcome; it does not mean every blocked input was harmless or that filtering corrected the root cause."
+
+[[sections]]
+heading = "Result"
+text = "The generated card displayed the challenge flag and the N0v4CTF checker awarded 100 points. The result demonstrated that keyword filtering did not remove the underlying server-side template injection boundary."
+
+[[sections]]
+heading = "Defensive takeaways"
+text = "Render a fixed Jinja template and pass the name and message as data. Escape HTML output, keep the template context narrow, and ensure the renderer cannot read unnecessary files or credentials."

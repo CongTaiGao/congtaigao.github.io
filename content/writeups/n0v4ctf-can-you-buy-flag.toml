@@ -7,9 +7,25 @@ image = "assets/writeups/n0v4ctf-2026/can-you-buy-flag-brief.png"
 image_alt = "Can You Buy Flag? challenge briefing."
 
 [[sections]]
-heading = "Finding"
-text = "The challenge combined two separate concerns: safe access to product data and correct enforcement of purchase rules. The checkout accepted a price outcome that did not match the item and balance shown in the normal flow."
+heading = "Challenge"
+text = "The challenge store showed a coin balance, products, and a voucher system. The listed target product cost more than the starting balance, making the checkout and discount rules central to the investigation."
 
 [[sections]]
-heading = "Defensive lessons"
-text = "Use parameterized queries for product lookups and compute prices, eligibility, and balances from server-owned records. Commit voucher redemption and purchase changes together, and test that rejected purchases leave cart and balance state intact."
+heading = "What I observed first"
+text = "I started with the store interface, the starting coin balance, and the listed product prices. An ordinary purchase was expected to fail because the balance was too low. The insufficient-balance response was useful because it showed that the application had reached a checkout decision; it did not by itself show that the purchase had been accepted.\n\nI also examined the voucher workflow separately so I could distinguish a discount being issued from a discount being correctly applied to an order."
+
+[[sections]]
+heading = "Analysis"
+text = "I first distinguished a product lookup from a completed purchase. A request resolved a product but returned an insufficient-balance response, showing that finding a record did not necessarily mean checkout succeeded. Separate voucher responses showed that a discount could be issued for a limited period."
+
+[[sections]]
+heading = "How I interpreted the result"
+text = "The original notes describe a product-selection issue and a short-lived voucher whose effect could be carried into an unintended purchase. I compared the displayed price and balance with the final purchase response, which reported a zero-coin total and returned the flag. I would test the product lookup and voucher redemption as separate components, then check their behavior together at the final transaction boundary."
+
+[[sections]]
+heading = "Result"
+text = "The application eventually accepted a purchase at zero coins and returned the challenge flag. The N0v4CTF checker accepted the flag for 100 points. The observations indicate both a product-lookup trust problem and a discount applied outside its intended purchase."
+
+[[sections]]
+heading = "Defensive takeaways"
+text = "Use parameterized queries, validate product identifiers, and calculate prices from server-owned records. Bind vouchers to the intended purchase and redeem them atomically with the balance and order update."

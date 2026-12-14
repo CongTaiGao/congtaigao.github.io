@@ -7,13 +7,25 @@ image = "assets/writeups/oauth-heist.svg"
 image_alt = "Diagram connecting identity events, document access and outbound activity."
 
 [[sections]]
-heading = "Evidence"
-text = "I correlated sign-ins and MFA changes with OAuth grants, mailbox activity, document access, and endpoint events. The events showed an export on the endpoint followed by a network transfer of an archive."
+heading = "Case context"
+text = "The investigation linked a cloud account takeover with identity, email, Drive, endpoint, database, and network activity. Threat-intelligence material suggested leads, but the timeline required confirmation from the environment's own audit events."
 
 [[sections]]
-heading = "Assessment"
-text = "The incident became clearer when identity, mail, and data access were considered together. Identity logs explained how the account state changed. The endpoint and network records helped distinguish data access from an actual transfer."
+heading = "Reconstructing identity activity"
+text = "I began with sign-in and identity records, then compared the timing of an unexpected MFA change with an OAuth authorization. I reviewed the mailbox-related events to understand the application's permissions and their relationship to disappearing security notifications.\n\nThe sequence mattered because a sign-in, a grant, or an email event alone would not explain the complete change in access. I used each event to choose the next source rather than treating an external campaign profile as proof."
 
 [[sections]]
-heading = "Defensive lessons"
-text = "Review new OAuth grants and MFA changes together after anomalous sign-ins. Prioritize unusually broad mail permissions, revoke suspicious grants during containment, and confirm the scope of any transfer against egress logs."
+heading = "Investigation"
+text = "I compared the suspicious sign-in and MFA change with OAuth authorization and mailbox events. This helped identify how an unfamiliar application and mailbox permissions related to the loss of security notifications. Workspace audit records then showed a Drive download, which provided a pivot to later database-system process activity."
+
+[[sections]]
+heading = "Following data access"
+text = "I moved from the Workspace audit trail to the database system after observing a Drive download. Process records showed an export and subsequent archive activity. I then compared the file and endpoint timeline with network events, which showed an outbound archive transfer after local staging. The written account intentionally omits names, email subjects, file names, URLs, and network addresses."
+
+[[sections]]
+heading = "Evidence and confidence"
+text = "Process and file records showed a local export and archive, followed by network activity consistent with an outbound transfer. The sequence is supported by correlated events across the relevant products; no single event establishes the entire account-takeover story. Personal identifiers, document names, network addresses, and challenge answers are excluded."
+
+[[sections]]
+heading = "Defensive takeaways"
+text = "Review unexpected MFA changes and OAuth grants together, especially applications with broad mailbox permissions. Correlate unusual downloads with service-account access and exports, and investigate archive creation followed by outbound transfer."

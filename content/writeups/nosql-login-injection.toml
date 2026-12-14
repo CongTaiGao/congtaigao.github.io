@@ -7,9 +7,25 @@ image = "assets/writeups/poctf/no-structure-required.png"
 image_alt = "No Structure Required challenge briefing."
 
 [[sections]]
-heading = "Finding"
-text = "The application failed to enforce the shape of login inputs. It also exposed more data-selection flexibility than a client needed. In both cases the application granted input influence beyond the interface’s intended contract."
+heading = "Context"
+text = "The challenge presented a notes application backed by a document store. Its login page accepted JSON, and a development note described how submitted fields were used. A browse page later exposed a choice of collection."
 
 [[sections]]
-heading = "Defensive lessons"
-text = "Validate types before constructing database queries, and keep collection and field choices under server control. Test that objects and arrays are rejected when the form expects strings."
+heading = "Initial clues"
+text = "The prompt said no credentials had been provided. I examined the login page's development note, which described JSON fields being used in a document-store query. That detail gave me a reason to consider the expected data types, while the ordinary login form supplied a baseline for the application's intended behavior.\n\nThe first boundary was the login handler. The second was the browse feature presented after the application created a session."
+
+[[sections]]
+heading = "Analysis"
+text = "The login handler accepted structured values where account fields should have been simple strings. The database treated those values as query expressions rather than literal credentials. After the application created a session, the browse feature permitted access beyond the ordinary notes collection."
+
+[[sections]]
+heading = "Following the result"
+text = "The login response indicated that the supplied structured values had been interpreted as query conditions rather than compared as ordinary strings. I then reviewed what the resulting account could access and found that the collection selector exposed data outside the default notes view. I distinguish those findings because fixing input validation at login alone would not demonstrate that collection-level authorization had been corrected."
+
+[[sections]]
+heading = "Result and significance"
+text = "The investigation exposed two related authorization boundaries: authentication accepted the wrong input shape, and a separate data-selection feature allowed the signed-in user to access an unintended collection. Other account details and private records are not included."
+
+[[sections]]
+heading = "Defensive takeaways"
+text = "Validate input types before constructing database queries and keep field and collection choices under server control. Add tests for objects and arrays where strings are expected, and verify authorization on every data collection and record."

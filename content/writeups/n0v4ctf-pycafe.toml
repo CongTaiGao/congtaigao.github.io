@@ -7,9 +7,25 @@ image = "assets/writeups/n0v4ctf-2026/pycafe-menu-form.png"
 image_alt = "The PyCafe custom menu item form."
 
 [[sections]]
-heading = "Finding"
-text = "The menu builder let visitors preview custom drink names. The rendered board showed that input could affect template evaluation, so a filter on names was insufficient to protect the rendering boundary."
+heading = "Challenge"
+text = "PyCafe let visitors enter the name of a seasonal drink and preview it on a menu board. The field looked like ordinary text substitution, while the application also applied an input filter."
 
 [[sections]]
-heading = "Defensive lessons"
-text = "Render names as data within a fixed template. Keep the rendering process least privileged, and test a range of literal text inputs to catch accidental template evaluation."
+heading = "Checking the menu form"
+text = "I opened the PyCafe menu and noted that the seasonal item name appeared on the preview board. The field looked like a normal product input, so the expected behavior was to display whatever text I provided as a drink name.\n\nInstead, a simple expression appeared as its evaluated result. That difference was the evidence I used to conclude that the Jinja renderer was receiving user input as template source."
+
+[[sections]]
+heading = "Analysis"
+text = "The preview evaluated a simple expression supplied as the drink name. That behavior showed that the renderer interpreted user input as Jinja template source. Some inputs were rejected, but the filter did not change the renderer's trust boundary."
+
+[[sections]]
+heading = "Separating filter and renderer"
+text = "The input filter rejected certain values, but rejection of some text did not establish that the template boundary was safe. The successful lab result showed that the application could disclose local content, and the flag appeared as the featured menu item. I would check the renderer's permissions as well as the template construction, since a fixed template and a restricted process address different parts of the risk."
+
+[[sections]]
+heading = "Result"
+text = "The accepted solve demonstrated that the template context could disclose local content. The menu preview displayed the flag, and the N0v4CTF checker awarded 100 points."
+
+[[sections]]
+heading = "Defensive takeaways"
+text = "Use a fixed template and pass the drink name as a string. Apply HTML escaping, limit the rendering process's permissions, and verify that template-like text is displayed literally during regression checks."

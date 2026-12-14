@@ -7,9 +7,25 @@ image = "assets/writeups/n0v4ctf-2026/novamart-brief.png"
 image_alt = "NovaMart challenge briefing."
 
 [[sections]]
-heading = "Finding"
-text = "The checkout UI indicated that a coupon had already been used, yet the cart recorded multiple price reductions. The different outcomes pointed to a gap between checking coupon eligibility and updating the cart."
+heading = "Challenge"
+text = "NovaMart credited the account with 9,900 dollars. The target item remained one dollar above that balance after a single discount, and the store described the coupon as usable only once."
 
 [[sections]]
-heading = "Defensive lessons"
-text = "Enforce single redemption through a database constraint and a transaction that covers both the coupon record and the price change. Include concurrent requests in regression tests for any action described as single use."
+heading = "Testing the stated rule"
+text = "I first compared the wallet balance, the target price, and the advertised one-use coupon. The item stayed one dollar above the balance after one discount. That detail made the coupon's single-use rule observable: one valid discount should not have been enough to complete the purchase.\n\nWith sequential use, the application rejected the next redemption and reported that the coupon had already been used. This established how the feature behaved in its ordinary path."
+
+[[sections]]
+heading = "Analysis"
+text = "I compared ordinary sequential use with the final cart behavior. A normal redemption applied one discount, and a subsequent attempt reported that the coupon had already been used. Under concurrent activity, multiple discounts were reflected in the same cart. This difference is consistent with the check and update occurring outside a single atomic operation."
+
+[[sections]]
+heading = "Reading the cart outcome"
+text = "The later cart result showed more than one discount affecting the same purchase under concurrent activity. I interpreted the gap between the sequential and concurrent outcomes as evidence that eligibility and the cart update were not enforced as one indivisible operation. The final checkout response returned the flag, and the checker confirmed the result. A regression should assert the final account and cart state, not just individual response messages."
+
+[[sections]]
+heading = "Result"
+text = "The cart total fell below the wallet balance, checkout returned the challenge flag, and the checker awarded 100 points. The evidence supports a race in the redemption workflow rather than an ordinary second use of the coupon."
+
+[[sections]]
+heading = "Defensive takeaways"
+text = "Perform the eligibility check, redemption, and cart update in one database transaction. Enforce the one-use invariant with an appropriate constraint, and include concurrent submissions in regression checks."

@@ -7,12 +7,24 @@ image_alt = "The robotics club blog and its website maintenance notice."
 
 [[sections]]
 heading = "Challenge"
-text = "The challenge presented a robotics club site running an outdated WordPress installation. A maintenance notice suggested that updates had been delayed."
+text = "The Rusty Rivets Robotics Club site ran an outdated WordPress installation. A maintenance notice suggested updates had been delayed, and the challenge included clues about the running version and an exposed configuration backup."
 
 [[sections]]
-heading = "Finding and result"
-text = "The investigation identified weaknesses in request handling and database access that could be combined to cross an administrative boundary. The challenge result was accepted. Temporary artifacts created during the investigation were removed afterward."
+heading = "Reading the initial clues"
+text = "I examined the robotics club blog and its maintenance notice, which explained that updates had been postponed. The challenge notes identify WordPress 6.9.4 and an exposed configuration backup as clues. A configuration copy can expose useful environment information, but its existence alone did not establish the behavior of the current database.\n\nI kept the version and backup observations separate from the evidence needed to understand the request-handling issue."
 
 [[sections]]
-heading = "Defensive lessons"
-text = "Keep WordPress and its components patched, restrict administrative access, and monitor for unexpected accounts, plugins, and changes. Review backups and remove configuration copies from web-accessible paths."
+heading = "Analysis"
+text = "The original investigation identified two separate weaknesses: inconsistent handling of REST batch requests and unsafe handling of database query input. Their combination crossed an authorization boundary and exposed database information. The notes distinguish decoy data found during the investigation from the accepted result."
+
+[[sections]]
+heading = "Assessing the chain and cleanup"
+text = "The original investigation found inconsistent request handling in the REST batch feature and a separate database query issue. The notes report that some database entries looked promising but were decoys, so I do not present them as the final result. The accepted flag came later in the controlled lab. Afterward, the notes record removal of temporary accounts and plugin artifacts created during testing."
+
+[[sections]]
+heading = "Result and cleanup"
+text = "The controlled lab investigation ultimately reached the challenge result, which the checker accepted. The original notes report that temporary accounts and plugin artifacts created during testing were removed afterward. This result is specific to the CTF environment."
+
+[[sections]]
+heading = "Defensive takeaways"
+text = "Update WordPress to a fixed release, remove publicly accessible configuration backups, and limit unnecessary anonymous access to administrative APIs. Review unexpected accounts, plugins, and administrative activity after an incident."

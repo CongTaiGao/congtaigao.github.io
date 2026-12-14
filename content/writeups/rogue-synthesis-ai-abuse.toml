@@ -7,13 +7,25 @@ image = "assets/writeups/ai-assisted-abuse.svg"
 image_alt = "Diagram of the investigation from the editor extension to CI changes."
 
 [[sections]]
-heading = "Evidence"
-text = "I compared network events from the developer workstation with process launches and file creation. The timeline linked the suspicious extension to unusual API traffic and staged files. Later evidence showed cloud credential access and a change to the CI environment."
+heading = "Case context"
+text = "The lab involved a developer workstation, an untrusted editor extension, cloud configuration, and a continuous-integration runner. A request to an AI service was one event in a larger sequence rather than conclusive evidence by itself."
 
 [[sections]]
-heading = "Assessment"
-text = "The API traffic alone could have looked like normal developer activity. Comparing it with process ancestry, file creation, and repository changes made the activity more meaningful."
+heading = "Tracing the workstation"
+text = "I started with network events from the developer endpoint and identified an AI-service request in the relevant period. I then pivoted back to the editor extension's download and its process activity. This was necessary because use of an AI API can be normal; the surrounding process ancestry and timing supplied the context for the alert.\n\nI compared the workstation's process launches and file events to identify when a newly created executable was staged."
 
 [[sections]]
-heading = "Defensive lessons"
-text = "Review editor extensions and their publishers, monitor unusual process and credential activity on developer machines, and require review for workflow changes. Prefer short-lived workload identities to stored cloud credentials."
+heading = "Investigation"
+text = "I started with workstation network events and pivoted back to the extension download and process launch. I then compared process and file events around the same period. Those records showed compilation and staging of a new executable, followed by access to local cloud configuration and subsequent outbound activity."
+
+[[sections]]
+heading = "Connecting the later activity"
+text = "The original investigation then associated access to local cloud configuration with subsequent outbound traffic. I followed the service identity into the CI environment and found a later file event showing a script replacement on the runner. Network, process, and file records each explained a different part of the sequence, so my conclusion depends on their correlation rather than on a single request or indicator."
+
+[[sections]]
+heading = "Evidence and confidence"
+text = "A later file event on the CI runner showed a script being replaced after the workstation activity. Correlation between network, process, and file events tied the stages together. The public account omits hostnames, file paths, raw indicators, account names, and credential values."
+
+[[sections]]
+heading = "Defensive takeaways"
+text = "Review extension publishers, restrict developer-workstation access to long-lived credentials, and investigate unusual credential reads followed by network traffic. Keep CI runners replaceable, limit service identities, and monitor unexpected workflow or script changes."

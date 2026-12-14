@@ -7,9 +7,25 @@ image = "assets/writeups/poctf/the-interior-route.png"
 image_alt = "The Interior Route challenge briefing."
 
 [[sections]]
-heading = "Finding"
-text = "The preview performed server-side requests, so it could see resources a visitor’s browser could not access. The returned data confirmed that the fetcher could reach an internal cloud service."
+heading = "Context"
+text = "A URL preview service made requests from the application environment and returned response content. Many ordinary and internal-looking destinations produced the same generic demonstration page, so that output alone did not establish that a real fetch had occurred."
 
 [[sections]]
-heading = "Defensive lessons"
-text = "Isolate the fetcher’s network access, restrict destinations, and prevent it from contacting cloud metadata services. Limit runtime credentials so a fetcher never inherits privileges beyond what its role needs."
+heading = "Separating signals"
+text = "I compared the preview's responses before deciding whether a destination had actually been reached. Many destinations returned the same generic demonstration output, including examples that looked internal. I did not count that repeated page as evidence of a successful fetch.\n\nResponses associated with the metadata service behaved differently from the generic page. That difference gave me a stronger basis for investigating what the server could reach from its own network context."
+
+[[sections]]
+heading = "Analysis"
+text = "The investigation compared the generic response with responses produced by the cloud metadata service. The differing behavior showed that a request could reach a link-local service from the server's network position. The preview then returned information associated with the instance's role."
+
+[[sections]]
+heading = "Boundary and impact"
+text = "The preview returned role-related data from the cloud environment and later exposed the challenge answer in a credentials response. I do not reproduce the role or credential values. The observation matters because server-side preview features execute from a network position and identity different from the visitor's browser. I would therefore investigate both the application's destination controls and the permissions attached to its runtime."
+
+[[sections]]
+heading = "Result and significance"
+text = "The challenge answer appeared in the metadata response. The role and credential values are omitted. A public preview feature can inherit access to internal services and credentials that visitors cannot reach from their own browsers."
+
+[[sections]]
+heading = "Defensive takeaways"
+text = "Constrain outbound connections at the application and network layers, block private and link-local destinations, and re-check redirect targets. Require IMDSv2 where available and give the instance only the permissions it needs."

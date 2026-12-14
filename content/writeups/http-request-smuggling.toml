@@ -7,9 +7,25 @@ image = "assets/writeups/poctf/between-the-lines.png"
 image_alt = "Between the Lines challenge briefing."
 
 [[sections]]
-heading = "Finding"
-text = "The frontend and backend did not agree on the end of a request. As a result, the frontend’s access decision did not apply to everything the backend interpreted."
+heading = "Context"
+text = "A reverse proxy sat in front of an HTTP/1.1 application. It blocked a protected backend route, while a public endpoint returned information about requests it received. The challenge asked whether the proxy and backend interpreted request boundaries consistently."
 
 [[sections]]
-heading = "Defensive lessons"
-text = "Reject ambiguously framed traffic at the edge, align parsing behavior across the request path, and require authorization at the backend for protected routes. Include malformed framing in integration checks between the proxy and application."
+heading = "My baseline"
+text = "I first treated the protected backend route and the public endpoint as different cases. The proxy blocked a direct request to the protected route, while the public endpoint returned information about the request it received. That baseline established that the outer access rule was active before I considered the disagreement between the two HTTP parsers.\n\nI then looked at how the connection was interpreted by each component. The important evidence was the pair of backend responses, since it showed that the backend had identified an additional request in traffic the proxy had treated differently."
+
+[[sections]]
+heading = "Analysis"
+text = "The two systems disagreed about the end of an incoming request. In a controlled lab observation, the connection produced two responses where the proxy's access decision had considered the outer request. The second response demonstrated that the backend had parsed additional bytes as a separate request."
+
+[[sections]]
+heading = "What the observation means"
+text = "The mismatch affected where one request ended and the next began, so the proxy's decision about the outer path did not cover every request the backend processed. I keep the lab credential and answer out of this account. For remediation, I would confirm that ambiguous framing is rejected consistently at every hop and that the backend independently authorizes its protected routes."
+
+[[sections]]
+heading = "Result and significance"
+text = "The restricted route was reached through the parsing mismatch in the challenge. This demonstrated a trust-boundary failure between the component enforcing the route policy and the component parsing the eventual request."
+
+[[sections]]
+heading = "Defensive takeaways"
+text = "Reject ambiguous request framing at the edge, align parsing behavior across all HTTP hops, and close connections after framing errors. Enforce authorization at the backend as well as the proxy. The original notes omit the team credential and challenge answer."

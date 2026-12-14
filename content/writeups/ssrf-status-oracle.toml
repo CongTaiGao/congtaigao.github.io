@@ -7,9 +7,25 @@ image = "assets/writeups/poctf/the-logic-inside.png"
 image_alt = "The Logic Inside challenge briefing."
 
 [[sections]]
-heading = "Finding"
-text = "The preview did not need to return a full internal response to reveal information. Differences in response status were enough to signal how the fetcher’s internal request had been handled."
+heading = "Context"
+text = "The preview service accepted a URL, fetched it from the server, and returned the upstream status while hiding the response body. The challenge described an internal service whose status varied according to a team-specific value."
 
 [[sections]]
-heading = "Defensive lessons"
-text = "Enforce outbound restrictions at the network layer and validate resolved destinations at connection time. Return consistent errors for denied requests so public callers do not learn about internal services."
+heading = "My baseline"
+text = "I began by recording what the preview service returned: it concealed the upstream body but reported a status. Familiar loopback forms were rejected, so a response from the preview did not automatically show that the internal service had been reached.\n\nThe challenge described a local service whose status varied with its input. That made the distinction between the proxy's policy decision and the HTTP client's interpretation of a destination central to the investigation."
+
+[[sections]]
+heading = "Analysis"
+text = "The hostname policy rejected familiar loopback forms, but the client and the policy did not normalize all address representations in the same way. An alternative representation reached the local service. Even without the response body, differing statuses exposed information about the internal request."
+
+[[sections]]
+heading = "Why status was enough"
+text = "I observed that an alternate address representation was accepted where ordinary loopback forms were blocked, and the upstream status changed in ways consistent with the internal service. The original notes say the challenge value was recovered from those differences, but the value is excluded here. I would treat status, timing, and error messages as potential information channels even when a service suppresses the response body."
+
+[[sections]]
+heading = "Result and significance"
+text = "The challenge value could be determined from those status differences. The important observation is that a response can leak internal state through its status alone. The recovered value is not included."
+
+[[sections]]
+heading = "Defensive takeaways"
+text = "Resolve and normalize destinations before connection, deny loopback, private, and link-local addresses at the network layer, and validate every redirect. Return consistent failure information when callers should not learn about internal services."

@@ -7,9 +7,25 @@ image = "assets/writeups/n0v4ctf-2026/command-brief.png"
 image_alt = "Command challenge briefing."
 
 [[sections]]
-heading = "Finding"
-text = "A normal lookup returned the expected directory record. An unexpected response instead revealed operating system process information and showed that the search crossed the boundary between user data and command execution."
+heading = "Challenge"
+text = "The application was a small staff directory with a user-search field and a panel showing the query result. A normal search returned a short account record, providing a baseline for comparison."
 
 [[sections]]
-heading = "Defensive lessons"
-text = "Use a directory API or a database query for lookups. Keep user input out of command strings, apply least privilege to the service, and make sure errors never expose raw command output."
+heading = "My baseline"
+text = "I began with the directory's ordinary search behavior. A regular lookup produced an account record in the Query Output panel. That result gave me something concrete to compare with later responses, rather than treating every unusual output as evidence of command execution.\n\nThe interface accepted a user-supplied search term and displayed output generated on the server. I focused on whether the server kept that input within the intended search operation."
+
+[[sections]]
+heading = "Analysis"
+text = "A later response contained operating-system process information alongside the normal directory output. That difference showed the server had interpreted part of the submitted search text as shell syntax rather than only as a search term. The impact extended to resources readable by the web process."
+
+[[sections]]
+heading = "Evidence I used"
+text = "A later response included process-account information in the returned HTML. That was different in kind from a directory record and supported the conclusion that the server had interpreted part of the input as shell syntax. The rendered response subsequently displayed the flag, and the checker accepted it. I would assess impact in terms of the permissions of the web process, since those permissions determine which local resources could be affected."
+
+[[sections]]
+heading = "Result"
+text = "The challenge response displayed the flag in the directory output, and the N0v4CTF checker accepted it for 100 points. The observed command output supported the injection finding rather than a simple search validation error."
+
+[[sections]]
+heading = "Defensive takeaways"
+text = "Use an application or database API for directory searches. If a separate process is necessary, call a fixed executable with separate arguments and avoid shell parsing. Restrict the web process's filesystem and system permissions."

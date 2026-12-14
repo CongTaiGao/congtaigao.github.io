@@ -7,9 +7,25 @@ image = "assets/writeups/poctf/the-shape-of-a-query.png"
 image_alt = "The Shape of a Query challenge briefing."
 
 [[sections]]
-heading = "Finding"
-text = "The application restricted direct access to private account data but applied a different decision when resolving the same information through a team relationship. The object and field restrictions needed to hold regardless of which part of the schema returned them."
+heading = "Context"
+text = "The challenge used a collaborative research portal with a GraphQL API. The signed-in interface and schema exposed relationships between a user, a team, and its members. A direct user lookup was documented as restricted to the current user."
 
 [[sections]]
-heading = "Defensive lessons"
-text = "Use a shared authorization rule for objects and fields. Cover direct, nested, and list access in tests so a new relationship cannot silently expose data already restricted elsewhere."
+heading = "My baseline"
+text = "I began with the portal's schema and the direct user lookup. The documentation described that lookup as self-only, so I treated it as the expected privacy rule. I then examined how the current user related to a team and how team members were represented. Those relationships were relevant because the same user object could be reached by more than one route.\n\nThe presence of schema information was a clue about available relationships; it was not itself proof that protected data had been exposed."
+
+[[sections]]
+heading = "Analysis"
+text = "I compared the authorization behavior of direct access with data returned through team relationships. The direct resolver applied a self-only restriction, while a nested relationship returned other members. A sensitive field remained accessible on the nested objects, showing that reaching a parent object did not necessarily mean every child field was authorized."
+
+[[sections]]
+heading = "What the comparison showed"
+text = "I compared the restricted direct access with the objects returned through the team relationship. The nested response included another account and a field that the direct access rule was meant to protect. I therefore attributed the result to inconsistent authorization across resolvers, rather than to an ordinary list of publicly visible users. A useful regression suite would test the same record and field through each relationship available to the same caller."
+
+[[sections]]
+heading = "Result and significance"
+text = "The challenge data confirmed that a restricted field was exposed through a different path in the schema. The issue was not schema visibility alone: the relevant boundary failed when the server resolved nested objects and fields."
+
+[[sections]]
+heading = "Defensive takeaways"
+text = "Apply the same object and field authorization regardless of the path through the schema. Test direct lookups, lists, and nested relationships for both permitted and forbidden identities. Avoid returning sensitive fields merely because the parent object is visible."

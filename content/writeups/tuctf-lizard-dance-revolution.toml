@@ -7,12 +7,24 @@ image_alt = "The Lizard Dance Revolution start screen and score target."
 
 [[sections]]
 heading = "Challenge"
-text = "The game presented four lanes and required a score of one million points. Game state included the score, combo, multiplier, and the position of moving objects."
+text = "The browser game used four lanes, a combo multiplier, and a target score of one million points. Players could use keyboard controls to hit moving lizards when they reached the marked area."
 
 [[sections]]
-heading = "Investigation and result"
-text = "I examined how game state and hit events related to the score, then used the state information to complete the challenge. The server reported a score of 1,000,200 and the challenge checker accepted the result."
+heading = "Understanding game state"
+text = "I inspected the browser application's communication and found a persistent WebSocket connection. The server sent updates describing the score, combo, multiplier, and active lizards. Each object had its own lane and movement state. Those updates explained how the interface could display the game as it progressed.\n\nThe client could request actions, but adding score-related values to a client message did not directly change the server's score."
+
+[[sections]]
+heading = "Investigation"
+text = "The notes describe a WebSocket connection carrying game state and player actions. The server sent the score, combo, multiplier, and state of moving objects. Tests that added a score to client messages did not alter the server's score; valid game actions and the combo multiplier determined progress."
+
+[[sections]]
+heading = "How I completed the challenge"
+text = "I used the server-reported state to automate the rhythm-game interaction and avoided counting the same object repeatedly. The score increased through accepted hits and the multiplier, rather than through a client-supplied score. The run lasted about nine minutes and ended with a server-reported score of 1,000,200. The checker accepted the resulting flag."
+
+[[sections]]
+heading = "Result"
+text = "The solver used the received state to automate the rhythm-game interaction. After roughly nine minutes, the server reported 1,000,200 points and sent the win result. The challenge checker accepted the flag."
 
 [[sections]]
 heading = "Takeaway"
-text = "The exercise was useful practice in reading event-driven application behavior and distinguishing the client display from server-reported state."
+text = "The game was useful practice in understanding event-driven applications and the difference between state displayed by a client and state computed by a server. The server did not simply trust a score supplied by the client."

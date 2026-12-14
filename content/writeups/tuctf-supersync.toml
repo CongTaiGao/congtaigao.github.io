@@ -7,12 +7,24 @@ image_alt = "The SuperSync conference portal homepage."
 
 [[sections]]
 heading = "Challenge"
-text = "SuperSync presented a conference information portal with a separate support replay console."
+text = "SuperSync was a conference portal with a support replay feature. An infrastructure update described the diagnostic console, which listed support tickets and captured requests."
 
 [[sections]]
-heading = "Finding and result"
-text = "The support console allowed unauthenticated access to recorded requests. A capture contained a session credential, demonstrating how access to diagnostic data could expose privileged functionality. The challenge checker accepted the result."
+heading = "Finding the support feature"
+text = "I started on the public conference homepage and followed a news item about infrastructure updates. It described a support replay feature used to inspect recorded requests. The console listed tickets and made diagnostic records available without the access restriction expected for support data.\n\nI focused on what information the records exposed and whether those records were protected, rather than assuming that a support page was safe merely because it was not linked from the main navigation."
 
 [[sections]]
-heading = "Defensive lessons"
-text = "Require authentication and authorization for support tools. Exclude session credentials from captured logs, rotate exposed sessions, and restrict how long diagnostic records are retained."
+heading = "Analysis"
+text = "The support console and ticket details were reachable without the intended access restriction. One captured request contained an organizer session credential. This made a diagnostic record a pathway to functionality intended for a privileged user."
+
+[[sections]]
+heading = "Connecting the evidence"
+text = "One captured request included an organizer session credential, and the corresponding privileged dashboard returned the challenge flag. The checker accepted the result. I have kept the credential out of the public write-up.\n\nThis finding combines two issues: sensitive credentials were retained in diagnostic captures, and unauthorized visitors could read those captures. Both need attention when designing logging and support workflows."
+
+[[sections]]
+heading = "Result"
+text = "The organizer dashboard returned the challenge flag, and the checker accepted it. The session value itself is excluded from this public account. The selected image shows the public homepage rather than a captured request."
+
+[[sections]]
+heading = "Defensive takeaways"
+text = "Require authentication and authorization on support consoles and ticket records. Remove session and authorization values before storing or displaying captures, revoke any exposed sessions, and limit retention and access to diagnostic data."

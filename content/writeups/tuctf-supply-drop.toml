@@ -7,12 +7,24 @@ image_alt = "The Supply Drop challenge and its accepted result."
 
 [[sections]]
 heading = "Challenge"
-text = "The challenge provided a small Node.js application using a private package mirror. Its direct dependency could resolve to a newer version with an additional transitive dependency."
+text = "The challenge provided a small Node.js application using a private npm mirror. The application declared a direct dependency, and the version range permitted a newer package version than the one a reviewer might initially expect."
 
 [[sections]]
-heading = "Investigation and result"
-text = "I reviewed the package metadata and dependency history, then inspected the package archive as data. The transitive package declared an installation hook. Static analysis revealed the challenge result without installing or executing the package, and the checker accepted it."
+heading = "Comparing package metadata"
+text = "I began with the supplied Node.js application and the dependency declared in its package configuration. The application used a private npm mirror. I compared the dependency's version range with the mirror's version history and found that a newer matching version brought in an additional transitive package.\n\nThat package did not need to be directly imported by the application to be installed as part of the dependency tree."
 
 [[sections]]
-heading = "Defensive lessons"
-text = "Review lockfile changes and transitive dependencies. Limit installation scripts and build-time privileges, and inspect untrusted artifacts in an isolated environment before use."
+heading = "Analysis"
+text = "I compared package metadata and version history. A newer allowed version introduced a transitive package that was not directly imported by the application. The transitive package declared an installation lifecycle hook, meaning code could run during installation. I inspected the package archive as data rather than executing the untrusted installer."
+
+[[sections]]
+heading = "Inspecting the package safely"
+text = "I reviewed the package metadata and archive as data and identified an installation lifecycle hook. The original notes describe decoding data embedded in the hook to obtain the challenge result without installing or running the package. The checker accepted the flag.\n\nThis observation explains why I would review the complete dependency graph and installation behavior, not only the application's direct imports."
+
+[[sections]]
+heading = "Result"
+text = "Static inspection revealed the challenge result, and the checker accepted it. The outcome showed why examining only source imports or the direct dependency list can miss behavior introduced deeper in a dependency tree."
+
+[[sections]]
+heading = "Defensive takeaways"
+text = "Review lockfile changes and transitive dependencies, limit installation scripts and build-time privileges, and inspect unfamiliar artifacts in isolation. Record package provenance and use reproducible builds where possible."

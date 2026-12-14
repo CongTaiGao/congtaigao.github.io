@@ -7,9 +7,25 @@ image = "assets/writeups/poctf/the-state-of-trust.png"
 image_alt = "The State of Trust challenge briefing."
 
 [[sections]]
-heading = "Finding"
-text = "The lab application accepted an administrative callback without a reliable link to the session that began the sign-in flow. The result was observed in the application, and acceptance by the separate scoreboard was unverified."
+heading = "Context"
+text = "The application simulated an OAuth login and provided several selectable identities, excluding the administrator from the ordinary lobby. A backup source file exposed how the callback handled state and identity information."
 
 [[sections]]
-heading = "Defensive lessons"
-text = "Generate unpredictable, single-use state, store it with the initiating session, and reject mismatches and replays. Derive account identity from the validated identity provider response."
+heading = "What I inspected"
+text = "I started with the lobby and the normal set of identities offered by the application. The administrator was absent from the selectable options. A publicly accessible backup of the application source showed how the state value and callback identity were handled, giving me evidence for the relationship between the browser session, the authorization flow, and the callback.\n\nThe callback accepted state derived from predictable inputs within a limited time window, but the code did not establish that it came from a request initiated by that same session."
+
+[[sections]]
+heading = "Analysis"
+text = "The state value was derived from predictable inputs and accepted within a short time window. The callback also trusted a client-provided identity without linking it to an authorization request initiated by the same browser session. These two observations explained why the intended login boundary could be bypassed in the lab."
+
+[[sections]]
+heading = "How I assessed the result"
+text = "The lab application accepted the callback and showed the administrator dashboard, which confirmed the application-side behavior. I did not treat that as proof that the separate scoreboard had accepted the submission: the scoreboard endpoint required a POCTF login session that was not available for verification. The distinction matters because the application result and contest submission are separate observations."
+
+[[sections]]
+heading = "Result and verification"
+text = "The challenge application accepted the administrator callback and returned the challenge answer. The separate scoreboard submission was not verified because that endpoint required a POCTF login session. This distinction preserves the original notes' verification limit."
+
+[[sections]]
+heading = "Defensive takeaways"
+text = "Use unpredictable, single-use state bound server-side to the initiating session and authorization request. Validate the identity provider's response, reject replays, and apply PKCE where appropriate."

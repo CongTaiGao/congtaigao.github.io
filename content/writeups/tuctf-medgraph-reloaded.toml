@@ -7,12 +7,24 @@ image_alt = "The MedGraph demo login screen."
 
 [[sections]]
 heading = "Challenge"
-text = "The patient portal exposed a GraphQL API and a demo account. Direct access to the full patient list was restricted."
+text = "MedGraph: Reloaded was a patient portal with a published demo account and a GraphQL API. The goal was to understand whether record restrictions held across relationships as well as direct lookups."
 
 [[sections]]
-heading = "Finding and result"
-text = "I compared authorization on a direct query with authorization on related fields. A relationship returned records belonging to another patient, demonstrating that checks were inconsistent across access paths. The challenge was marked solved."
+heading = "Inspecting the portal"
+text = "I signed in with the demo account provided on the login screen and inspected how the dashboard requested data. The application used a GraphQL API, and schema information described both direct patient access and relationships involving referrals and specialists.\n\nI established the expected boundary by comparing that schema with a direct patient-list request, which the application denied."
 
 [[sections]]
-heading = "Defensive lessons"
-text = "Apply authorization to the underlying records and fields regardless of how a client reaches them. Include nested relationships and alternate paths in access-control tests."
+heading = "Analysis"
+text = "After signing in with the demo account, I reviewed the dashboard's API interaction and the available schema. A direct patient-list query was denied. The schema also exposed relationships from the current user's data to referrals and specialists, and a related field did not apply the same restriction to patient records."
+
+[[sections]]
+heading = "Following the data relationship"
+text = "I then examined whether the same privacy rule held when patient data appeared behind a related object. The related field returned other patient records without applying the same restriction. A patient note in the response contained the challenge flag.\n\nThe contest interface showed the challenge as solved after the instance had expired. I retain that timing detail so the screenshot is not mistaken for a live instance response."
+
+[[sections]]
+heading = "Result"
+text = "The nested response exposed another patient's note containing the challenge flag. CTFd showed the challenge as solved; the confirmation screenshot was taken after the instance had expired."
+
+[[sections]]
+heading = "Defensive takeaways"
+text = "Enforce object-level authorization on every resolver that returns a patient record, including nested relationship fields. Limit returned fields and add tests for equivalent direct and nested access paths."

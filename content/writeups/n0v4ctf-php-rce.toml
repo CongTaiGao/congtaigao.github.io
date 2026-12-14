@@ -7,9 +7,25 @@ image = "assets/writeups/n0v4ctf-2026/php-rce-brief.png"
 image_alt = "The Webfetch Image Diagnostic Tool form."
 
 [[sections]]
-heading = "Finding"
-text = "The resource diagnostic tool retrieved user-selected URLs on the server. An internal PHP component accepted unsafe file inclusion input. Together these weaknesses exposed functionality that the public interface was intended to keep isolated."
+heading = "Challenge"
+text = "A public image diagnostic tool fetched a resource URL supplied by the user. Its interface described a policy intended to restrict requests to private and loopback addresses."
 
 [[sections]]
-heading = "Defensive lessons"
-text = "Allow only required outbound destinations and enforce the same policy for redirects. Isolate internal components from public-facing fetchers and map identifiers to approved files instead of accepting arbitrary paths."
+heading = "Mapping the trust boundary"
+text = "I began with the public Webfetch interface and its stated network policy. The tool accepted a remote resource address and was supposed to prevent access to private or loopback destinations. That created two questions: what destination the application validated, and what destination the network connection ultimately reached.\n\nAn internal PHP component introduced a second boundary because it handled file selection within the application's local environment."
+
+[[sections]]
+heading = "Analysis"
+text = "The notes describe a mismatch between the destination checked by the fetcher and the destination ultimately used for a connection. The fetcher could reach an internal PHP component that accepted unsafe file-selection input. The impact came from combining an externally reachable request feature with an internal component that was assumed to be isolated."
+
+[[sections]]
+heading = "What the result established"
+text = "The original notes describe reaching the internal component through the fetcher and confirming code execution in the lab. I treat the network restriction and the unsafe file handling as distinct weaknesses: either one can have its own security impact, while together they crossed a boundary that the public form was expected to enforce. The checker accepted the flag; the record does not establish anything about systems outside the challenge."
+
+[[sections]]
+heading = "Result"
+text = "The lab confirmed code execution and access to the challenge flag. The checker accepted the submitted flag for 100 points. The findings demonstrate that a local-only service can still be exposed indirectly when another component makes requests on a user's behalf."
+
+[[sections]]
+heading = "Defensive takeaways"
+text = "Restrict outbound network access, validate the address actually used for each connection, and repeat validation after redirects. Keep internal services isolated and use fixed, approved file references in PHP."
