@@ -65,7 +65,7 @@ h1 { font-size: clamp(2.8rem, 7vw, 5rem); }
 h2 { font-size: clamp(1.7rem, 4vw, 2.45rem); }
 h3 { font-size: 1.13rem; line-height: 1.4; }
 
-.shell { width: 80%; margin-inline: auto; }
+.shell { width: min(80%, 75rem); margin-inline: auto; }
 .muted, .meta { color: var(--muted); }
 .meta { font-size: .875rem; line-height: 1.45; }
 .eyebrow {
@@ -247,7 +247,7 @@ h3 { font-size: 1.13rem; line-height: 1.4; }
 .about-aside h3 { margin-block: 1.1rem .5rem; font-size: .98rem; }
 .skills-list li { padding: .2rem .55rem; }
 
-.article { max-width: 47rem; padding-block: clamp(2.75rem, 8vw, 5rem); }
+.article { max-width: 47rem; margin-inline: auto; padding-block: clamp(2.75rem, 8vw, 5rem); }
 .article-header { margin-block: 1.75rem 2rem; padding-bottom: 2rem; border-bottom: 1px solid var(--line); }
 .article h1 { margin-block: .55rem .95rem; font-size: clamp(2.4rem, 6vw, 4rem); }
 .prose { max-width: 67ch; }
