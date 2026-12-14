@@ -28,7 +28,7 @@ text = "I enjoy figuring out how systems behave, tracing unexpected results back
 
 [[about]]
 heading = "Learning outside class"
-text = "I practice through TryHackMe, Hack The Box, and CTF events. I’ve also worked through Google SecOps investigations to get better at correlating evidence across identity, endpoint, and network logs."
+text = "I practice through TryHackMe, Hack The Box, and CTF events, building practical experience in security analysis and problem-solving."
 
 [[skills]]
 heading = "Networking & systems"
@@ -36,7 +36,7 @@ items = ["Linux", "Mininet", "Open vSwitch", "FRRouting"]
 
 [[skills]]
 heading = "Security & analysis"
-items = ["Google SecOps", "Burp Suite", "Log analysis", "CTF labs"]
+items = ["Burp Suite", "Log analysis", "CTF labs"]
 
 [[skills]]
 heading = "Development tools"
