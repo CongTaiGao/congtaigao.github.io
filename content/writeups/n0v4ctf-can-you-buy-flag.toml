@@ -27,5 +27,12 @@ heading = "Result"
 text = "The application eventually accepted a purchase at zero coins and returned the challenge flag. The N0v4CTF checker accepted the flag for 100 points. The observations indicate both a product-lookup trust problem and a discount applied outside its intended purchase."
 
 [[sections]]
+heading = "Solution steps"
+text = "1. The buy route uses order_id and voucher SALE1000 is valid for two seconds. Try x' OR name LIKE '%FLAG%'-- -. The server returns HTTP 400, but the body says Not enough coins. Need 1000, have 69. This is a balance check after a record matched, not a SQL syntax error.\n\n2. The broad name filter also matches a Hint item. Narrow it with x' OR name LIKE '%FLAG%' AND name NOT LIKE '%Hint%'-- - to select Secret Flag Item.\n\n3. In one session, POST the narrowed order_id and code_sale=SALE1000 to /apply-sale. The response reports a 5,000 discount and expire_in=2.\n\n4. Immediately request /buy/<URL-encoded-condition> with the same session and condition. Checkout says Bought Secret Flag Item for 0 coins! and returns NVR{r4c3_c0nd1t10n_g0ph3r_un10n_sqli}; the checker confirmed Correct! +100 points.\n\nBalances differed between observed sessions. The solution uses the response evidence rather than assuming a fixed starting balance. The /admin curl route was unnecessary."
+images = [
+  { src = "assets/writeups/n0v4ctf-2026/can-you-buy-evidence-sql-response.png", alt = "Burp request and response with the session cookie redacted.", caption = "The hidden cookie stays private while the response shows the insufficient-balance result." },
+]
+
+[[sections]]
 heading = "Defensive takeaways"
 text = "Use parameterized queries, validate product identifiers, and calculate prices from server-owned records. Bind vouchers to the intended purchase and redeem them atomically with the balance and order update."

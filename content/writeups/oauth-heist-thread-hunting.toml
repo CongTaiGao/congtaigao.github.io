@@ -27,5 +27,12 @@ heading = "Evidence and confidence"
 text = "Process and file records showed a local export and archive, followed by network activity consistent with an outbound transfer. The sequence is supported by correlated events across the relevant products; no single event establishes the entire account-takeover story. Personal identifiers, document names, network addresses, and challenge answers are excluded."
 
 [[sections]]
+heading = "Solution steps"
+text = "1. In Google Threat Intelligence, search SHINYHUNTERS and open campaign CAMP.26.003. Its detections include suspicious Okta activity and authorization of ToogleBox Recall, which can remove warning emails. Use the campaign as a lead, then confirm values in lab events for 2026-10-15 UTC.\n\n2. In SIEM Search, find NETWORK_HTTP events for IOC 149.50.97.174. The phishing domain is sso-cymbal-portal.com. Pivot on elena.rostova and the full email elena.rostova@cymbal-investments.com; related activity is on CYM-DATA-WS-007 and includes MFA enrollment.\n\n3. Filter EMAIL_TRANSACTION events for that principal. The MFA email subject is exactly Okta: A new MFA factor was added. A USER_RESOURCE_ACCESS event shows ToogleBox Recall was authorized in the same incident window.\n\n4. Find the Google Drive STATUS_UPDATE event with item_download. The document is Cymbal_Q3_Database_Architecture_and_Service_Accounts.pdf.\n\n5. Search for svc_dbadmin on CYM-DB-01.cymbal.corp. Process events show wsmprovhost.exe launching sqlcmd.exe, followed by zstd.exe. The sqlcmd command line writes C:\\ProgramData\\MSSQL\\Backup\\cymbal_cust_q3.bak.\n\n6. Search NETWORK_HTTP events for 142.11.200.188. Port 8888 and path /upload/cymbal_q3_exfil.tar.zst produce the full URL http://142.11.200.188:8888/upload/cymbal_q3_exfil.tar.zst. The endpoint and network records support an outbound archive upload."
+images = [
+  { src = "assets/writeups/google-secops/oauth-heist-evidence-sso-pivot.png", alt = "SIEM result showing an unusual request to the SSO portal.", caption = "The host and event time provide a starting point for identity-event pivots." },
+]
+
+[[sections]]
 heading = "Defensive takeaways"
 text = "Review unexpected MFA changes and OAuth grants together, especially applications with broad mailbox permissions. Correlate unusual downloads with service-account access and exports, and investigate archive creation followed by outbound transfer."

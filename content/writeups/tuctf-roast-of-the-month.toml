@@ -26,5 +26,13 @@ heading = "Result"
 text = "The private recipe returned the challenge flag and the checker accepted it. The two observations showed that both the review and the recipe needed independent access checks; the issue was not limited to discovering an identifier."
 
 [[sections]]
+heading = "Solution steps"
+text = "1. Browse the public Recipes page and open a normal recipe. Its detail page links to review 2041, showing how review and recipe records relate.\n\n2. Open Community Uploads. Board Reserve Roast links to staff judging review 7714.\n\n3. Visit /review/7714. Although labeled private, the review is publicly accessible and exposes recipe UUID 9f4d8a7c-3333-6666-aaaa-333333333333.\n\n4. Request /recipe/9f4d8a7c-3333-6666-aaaa-333333333333. The private President Secret Reserve recipe displays TUCTF{1d0r_want_C0ff33_anym0r3}. The challenge checker accepted the flag."
+images = [
+  { src = "assets/writeups/tuctf/roast-evidence-community-upload.png", alt = "Community Uploads page showing Board Reserve Roast and its review identifier.", caption = "The exposed review identifier provides a lead for checking access controls." },
+  { src = "assets/writeups/tuctf/roast-evidence-private-review.png", alt = "Private review page opened through the exposed review link.", caption = "The review route does not verify ownership of the recipe." },
+]
+
+[[sections]]
 heading = "Defensive takeaways"
 text = "Enforce server-side authorization for every review and recipe. Avoid exposing identifiers for private content unnecessarily, but do not treat an unpredictable identifier as a substitute for an access-control decision."

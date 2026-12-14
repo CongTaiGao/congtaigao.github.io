@@ -26,5 +26,13 @@ heading = "Result"
 text = "Static inspection revealed the challenge result, and the checker accepted it. The outcome showed why examining only source imports or the direct dependency list can miss behavior introduced deeper in a dependency tree."
 
 [[sections]]
+heading = "Solution steps"
+text = "1. Inspect the supplied package.json. It requests axios ^1.14.0, and the application only imports axios. Check the private mirror's metadata: axios 1.14.1 satisfies that range and adds plain-crypto-js 4.2.1, unlike axios 1.14.0.\n\n2. Download and inspect the plain-crypto-js tarball as data. Its package.json declares postinstall: node setup.js. Do not run npm install or execute this hook.\n\n3. Read setup.js. It Base64-decodes a blob, XORs each byte with the repeating key plain-crypto-js, writes the decoded result to INSTALLED.txt, and prints it during installation. Reproduce the decode offline using the blob from the package and the package name as the key.\n\n4. The decoded value is TUCTF{a_s1ngl3_p0st1nst4ll_0wns_th3_wh0l3_tr33}. The checker accepted it."
+images = [
+  { src = "assets/writeups/tuctf/supply-drop-evidence-version-history.png", alt = "Axios version history in the private npm mirror.", caption = "Version 1.14.1 satisfies the declared range and leads to a changed dependency tree." },
+  { src = "assets/writeups/tuctf/supply-drop-evidence-transitive-package.png", alt = "The private mirror page for plain-crypto-js 4.2.1.", caption = "The transitive package appears in the dependency chain." },
+]
+
+[[sections]]
 heading = "Defensive takeaways"
 text = "Review lockfile changes and transitive dependencies, limit installation scripts and build-time privileges, and inspect unfamiliar artifacts in isolation. Record package provenance and use reproducible builds where possible."

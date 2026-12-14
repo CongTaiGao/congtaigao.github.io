@@ -27,5 +27,12 @@ heading = "Result and significance"
 text = "The restricted route was reached through the parsing mismatch in the challenge. This demonstrated a trust-boundary failure between the component enforcing the route policy and the component parsing the eventual request."
 
 [[sections]]
+heading = "Solution steps"
+text = "1. Send a normal request to /echo, then request /internal/flag directly. The proxy returns 403 even when the challenge token is included.\n\n2. Send an HTTP/1.1 POST to /echo with both Content-Length and Transfer-Encoding: chunked. Begin the body with the zero-length chunk terminator, then append a second GET request. Two responses on one connection confirm the parser mismatch.\n\n3. Replace the appended GET / with GET /internal/flag and put the challenge token in the inner request's X-Team-Token header. Keep the outer request addressed to /echo.\n\n4. Recalculate Content-Length to exactly match the entire outer body, including the chunk terminator and appended request. The backend returns POCTF{83.1815.16dfc2b661052950.ECOULZG55BRT74D5RZXA4EDKQF}. Do not include the expiring team token."
+images = [
+  { src = "assets/writeups/poctf/between-the-lines-evidence-smuggled-response.png", alt = "Second keep-alive response containing data from the internal endpoint.", caption = "Request smuggling causes the internal request to be processed on the same connection." },
+]
+
+[[sections]]
 heading = "Defensive takeaways"
 text = "Reject ambiguous request framing at the edge, align parsing behavior across all HTTP hops, and close connections after framing errors. Enforce authorization at the backend as well as the proxy. The original notes omit the team credential and challenge answer."

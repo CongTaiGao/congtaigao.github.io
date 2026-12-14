@@ -27,5 +27,12 @@ heading = "Result and verification"
 text = "The challenge application accepted the administrator callback and returned the challenge answer. The separate scoreboard submission was not verified because that endpoint required a POCTF login session. This distinction preserves the original notes' verification limit."
 
 [[sections]]
+heading = "Solution steps"
+text = "1. Read /source.py.bak. It exposes ADMIN_USER_ID = 1 and the state formula MD5 of the current integer Unix timestamp, a colon, and user_id. The callback accepts timestamps within 300 seconds and takes user_id from the query string.\n\n2. Exchange the current challenge team token at POST /session/exchange to create an application session. Keep the team token and cookie private.\n\n3. Compute state = MD5(str(int(time.time())) + \":1\") and call /auth/callback with state and user_id=1 in that same application session.\n\n4. Confirm the Administrator session on the page and /admin, then request /flag. The application returns POCTF{12.1815.6MPHDMUFEF3RLTTK.O4FYHPPVRPIZHCRNZMD3C2RVXZ}.\n\n5. The flag was retrieved from the challenge application. Scoreboard submission remains unverified: the submit endpoint returned 401 without a POCTF login session."
+images = [
+  { src = "assets/writeups/poctf/state-of-trust-evidence-flow.svg", alt = "Five-step OAuth flow showing a forged callback for user_id=1 and admin access; no team token or cookie is shown.", caption = "A predictable timestamp state lets the callback accept user_id=1; the app returns the flag, while scoreboard submission remains unverified." },
+]
+
+[[sections]]
 heading = "Defensive takeaways"
 text = "Use unpredictable, single-use state bound server-side to the initiating session and authorization request. Validate the identity provider's response, reject replays, and apply PKCE where appropriate."

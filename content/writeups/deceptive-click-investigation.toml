@@ -27,5 +27,12 @@ heading = "Evidence and confidence"
 text = "Kerberos service-ticket events pointed to a database service, providing a pivot to later logon and process activity on a file server. File events showed an archive created by a service identity after the earlier activity. Together these records support a timeline from the lure through execution and staging. One endpoint-hostname answer in the original notes was not confirmed by the checker, so it remains unasserted."
 
 [[sections]]
+heading = "Solution steps"
+text = "1. Open the SOAR case PowerShell Download And Execute and pivot into workstation events around 2026-10-15 UTC. CYM-DEN-W10-042.cymbal.corp appeared in the SIEM pivot, but the source notes say this hostname answer was rejected and needs confirmation against the asset field. Keep it marked unverified.\n\n2. Inspect the related Zscaler HTTP event and read network.http.referral_url. The referrer domain is marketingtrends-insider.com; the payload host is different.\n\n3. Find the PROCESS_MODULE_LOAD event for d27e15eb.exe around 21:03:48 UTC. The target path is C:\\Windows\\System32\\svchost.exe and target.process.pid is 624. principal.process.pid is 6124 and is the source process, not the hollowed target.\n\n4. Search Windows Security event type 4769 and inspect target.application. The SPN is MSSQLSvc/CYM-DB-01.cymbal.corp:1433.\n\n5. Pivot to CYM-FS-01.cymbal.corp. Remote process events show wsmprovhost.exe launching cmd.exe and powershell.exe as svc_backup.\n\n6. Inspect FILE_CREATION around 22:08:38 UTC. The archive is Financial_Audit_2026.zip, created by svc_backup.\n\nThe confirmed event values are the referrer, target PID, SPN, service account, and archive filename. The Denver hostname is not confirmed as accepted. Archive creation is evidence of staging; these records alone do not prove exfiltration."
+images = [
+  { src = "assets/writeups/google-secops/deceptive-click-evidence-archive.png", alt = "Raw log showing creation of Financial_Audit_2026.zip by a service account.", caption = "This event supports local file staging; by itself it does not prove exfiltration." },
+]
+
+[[sections]]
 heading = "Defensive takeaways"
 text = "Correlate browser, proxy, process, authentication, and file events before drawing a conclusion. Monitor unexpected script execution, suspicious process injection, unusual service-account logons, and archive creation. The public account excludes raw identifiers and account information."

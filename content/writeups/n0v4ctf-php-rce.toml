@@ -27,5 +27,12 @@ heading = "Result"
 text = "The lab confirmed code execution and access to the challenge flag. The checker accepted the submitted flag for 100 points. The findings demonstrate that a local-only service can still be exposed indirectly when another component makes requests on a user's behalf."
 
 [[sections]]
+heading = "Solution steps"
+text = "1. Inspect admin.zip. admin.php checks REMOTE_ADDR equals 127.0.0.1 and then calls include on the file query parameter. The public diagnostic endpoint fetches a user-provided URL.\n\n2. Compare the endpoint's validation and fetch logic. gethostbyname checks one IPv4 answer, while file_get_contents resolves the hostname again during the connection.\n\n3. Use a multi-address hostname such as make-8-8-8-8-and-127-0-0-1-rr.1u.ms, with a public address returned before loopback. Request /admin.php/ so Nginx passes PATH_INFO to PHP.\n\n4. Include /etc/hostname to confirm the internal endpoint, then run id. The output shows execution as www-data.\n\n5. Generate a php://filter chain for <?=system($_GET[0])?> with php_filter_chain_generator. Supply the chain as file and set parameter 0 to id; then include /flag.txt to read NVR{php_fi1er-chains_e1asy_ha1king}. The checker confirmed Correct! +100 points."
+images = [
+  { src = "assets/writeups/n0v4ctf-2026/php-rce-evidence-accepted.png", alt = "N0v4CTF checker confirming the PHP RCE solution.", caption = "The challenge checker accepted the submitted result." },
+]
+
+[[sections]]
 heading = "Defensive takeaways"
 text = "Restrict outbound network access, validate the address actually used for each connection, and repeat validation after redirects. Keep internal services isolated and use fixed, approved file references in PHP."

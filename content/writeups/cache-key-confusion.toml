@@ -27,5 +27,12 @@ heading = "Result and significance"
 text = "The result showed that two requests treated as equivalent by the cache could produce different responses at the application. This is a cache-key mismatch: a shared response can be influenced by input that is not represented in the key."
 
 [[sections]]
+heading = "Solution steps"
+text = "1. Sign in with the team token supplied by the challenge, then call /reset. A following /verify request reports that the cache is cold until / has been visited. Keep the token and session cookie private.\n\n2. Request / with the header X-Forwarded-Host: attacker.example. The response's canonical URL changes to https://attacker.example/.\n\n3. Request / again without that header. The cached response still uses attacker.example, confirming that the cache reused the poisoned response.\n\n4. Call /verify. It reports cached_host as attacker.example/ and returns POCTF{82.1815.C2HARP2XTXHGWXC3.7ZFLQISL6HC3X3FJA3EQVHBMPN}. This was returned by the challenge verifier; the source notes do not record a separate scoreboard submission."
+images = [
+  { src = "assets/writeups/poctf/poisoned-well-evidence-verify.png", alt = "Verification response confirming the poisoned cache and challenge flag.", caption = "The response records the changed canonical host returned from cache." },
+]
+
+[[sections]]
 heading = "Defensive takeaways"
 text = "Generate canonical URLs from trusted configuration and accept forwarding headers only from an authenticated proxy. Make sure cache keys account for every trusted input that changes shared content, and test cold-cache and cache-hit behavior independently."

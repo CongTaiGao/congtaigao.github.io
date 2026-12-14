@@ -27,5 +27,12 @@ heading = "Result and significance"
 text = "The lab returned the higher-privilege transcript after accepting the altered token. The result illustrates that a valid-looking signature check is insufficient when the verifier does not bind the allowed algorithm to its key and trust model."
 
 [[sections]]
+heading = "Solution steps"
+text = "1. Open a valid session and inspect the levitation_session JWT. Its header uses RS256 and kid spirit-key-1; the claims include role medium.\n\n2. On /parlour, download the public JWKS and spirit-key.pem. Confirm the PEM is the RSA key identified by spirit-key-1. The medium role can reach /api/transcript but cannot read the session recording.\n\n3. Keep the issued team, nonce, and time claims. Change the header algorithm to HS256 and the role claim to spirit.\n\n4. Sign base64url(header).base64url(payload) with HMAC-SHA256 using the raw bytes of the public PEM as the secret. Send the forged JWT as the levitation_session cookie to /api/transcript.\n\n5. The endpoint accepts role spirit and returns POCTF{80.1815.HJX7WIHCRS2UC3D2.D5FSVFNPOD4VCPTPKVCZ4QVY4J}. Do not publish the temporary team token or cookie."
+images = [
+  { src = "assets/writeups/poctf/levitation-evidence-public-jwks.png", alt = "Public JWKS showing the RSA key identifier and RS256 algorithm.", caption = "The public key metadata helps identify the JWT algorithm confusion path." },
+]
+
+[[sections]]
 heading = "Defensive takeaways"
 text = "Pin accepted algorithms in server configuration and bind each key to its intended type and use. Validate issuer, audience, and expiry, and apply server-side authorization before accepting a role claim. Session and challenge values are omitted."

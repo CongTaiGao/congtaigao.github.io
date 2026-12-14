@@ -27,5 +27,13 @@ heading = "Evidence and confidence"
 text = "A later file event on the CI runner showed a script being replaced after the workstation activity. Correlation between network, process, and file events tied the stages together. The public account omits hostnames, file paths, raw indicators, account names, and credential values."
 
 [[sections]]
+heading = "Solution steps"
+text = "1. Set the Google SecOps time range to 2026-10-15 UTC and search NETWORK_HTTP for principal.user.userid = alex.chen. At 21:00:53, a request to marketplace.visualstudio.com.cdn-cache.net downloads SyntaxOptimizer-2.1.4.vsix. Process telemetry later shows Node running from the DevTools.SyntaxOptimizer extension directory.\n\n2. At 21:06:23, the same developer connects to generativelanguage.googleapis.com. This ties the suspicious extension timeline to the AI API activity.\n\n3. Search PROCESS_LAUNCH for alex.chen. At 21:07:53, gcc.exe compiles cache_worker.c to C:\\Users\\alex.chen\\AppData\\Local\\Temp\\sys_worker.exe.\n\n4. Inspect the cmd.exe event at 21:28:48. Its command line runs type on C:\\Users\\alex.chen\\.gcloud\\credentials.db.\n\n5. Return to NETWORK_HTTP. At 21:36:18, alex.chen connects to dev-metrics-cdn.com after the payload compilation and credential read.\n\n6. Search FILE_CREATION for principal.user.userid = svc_cicd_deploy. At 22:45:38 on CYM-CI-RUNNER-01.cymbal.corp, the created script is C:\\BuildRunner\\scripts\\build_production.ps1.\n\nThe recovered answers are developer alex.chen, package SyntaxOptimizer-2.1.4.vsix, executable sys_worker.exe, credential file credentials.db, external domain dev-metrics-cdn.com, and CI script build_production.ps1. These values were read from event fields and command lines; the source notes do not record a separate checker response."
+images = [
+  { src = "assets/writeups/google-secops/rogue-synthesis-evidence-package-download.png", alt = "Raw log showing download of the SyntaxOptimizer 2.1.4 package.", caption = "The extension download is an early event in the investigation timeline." },
+  { src = "assets/writeups/google-secops/rogue-synthesis-evidence-ci-persistence.png", alt = "SIEM event showing build_production.ps1 created on a CI runner.", caption = "The runner file-creation event supports the persistence finding." },
+]
+
+[[sections]]
 heading = "Defensive takeaways"
 text = "Review extension publishers, restrict developer-workstation access to long-lived credentials, and investigate unusual credential reads followed by network traffic. Keep CI runners replaceable, limit service identities, and monitor unexpected workflow or script changes."

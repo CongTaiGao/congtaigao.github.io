@@ -27,5 +27,12 @@ heading = "Result and significance"
 text = "The investigation exposed two related authorization boundaries: authentication accepted the wrong input shape, and a separate data-selection feature allowed the signed-in user to access an unintended collection. Other account details and private records are not included."
 
 [[sections]]
+heading = "Solution steps"
+text = "1. The SecureNotes login page notes that JSON values are passed directly into a document-store query. Send POST /challenges/no-structure-required/notes-app/login with Content-Type application/json and body {\"username\":{\"$ne\":null},\"password\":{\"$ne\":null}}.\n\n2. The server creates a session as j.abernathy. The dashboard reveals that /browse accepts a collection through the col parameter.\n\n3. Browse the default notes collection, then request /browse?col=secrets with that ordinary session. The secrets collection contains a document labeled team-flag.\n\n4. Read its flag field: POCTF{78.1815.857a735efd1394e4.JFYEX7KVN46W67477M6WGKZZH5}. The users collection also exposed account records, but its passwords were unnecessary and are not reproduced."
+images = [
+  { src = "assets/writeups/poctf/no-structure-required-evidence-secrets.png", alt = "Secrets collection returning the challenge flag after authentication bypass.", caption = "The record confirms that collection access was not properly restricted." },
+]
+
+[[sections]]
 heading = "Defensive takeaways"
 text = "Validate input types before constructing database queries and keep field and collection choices under server control. Add tests for objects and arrays where strings are expected, and verify authorization on every data collection and record."

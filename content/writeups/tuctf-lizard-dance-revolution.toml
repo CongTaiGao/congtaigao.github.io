@@ -28,3 +28,10 @@ text = "The solver used the received state to automate the rhythm-game interacti
 [[sections]]
 heading = "Takeaway"
 text = "The game was useful practice in understanding event-driven applications and the difference between state displayed by a client and state computed by a server. The server did not simply trust a score supplied by the client."
+
+[[sections]]
+heading = "Solution steps"
+text = "1. Inspect /static/game.js. The browser connects to WebSocket endpoint /ws, sends {\"type\":\"startGame\"} to begin, and sends key presses as {\"type\":\"keyPress\",\"lane\":0,\"time\":...}.\n\n2. Map lanes: 0 is A or left, 1 is W or up, 2 is S or down, and 3 is D or right. Server updates include score, combo, multiplier, and active lizards with id, lane, and position.\n\n3. Confirm that score fields sent by the client are ignored; only valid server-checked hits increase the score. Watch each gameState update, select the first active lizard in each lane, and press when its position is between 0.50 and 0.95. Track each lizard id so successive updates do not cause duplicate hits.\n\n4. Continue until the server emits win. The successful run reported 1,000,200 points and TUCTF{l1z&rd_phas3_m0dulat1on}; the checker accepted the result. The run took about nine minutes."
+images = [
+  { src = "assets/writeups/tuctf/lizard-dance-evidence-accepted.png", alt = "TUCTF checker confirming the Lizard Dance Revolution solution.", caption = "The challenge checker accepted the submitted result." },
+]

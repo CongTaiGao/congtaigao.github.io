@@ -27,5 +27,12 @@ heading = "Result and significance"
 text = "The challenge answer appeared in the metadata response. The role and credential values are omitted. A public preview feature can inherit access to internal services and credentials that visitors cannot reach from their own browsers."
 
 [[sections]]
+heading = "Solution steps"
+text = "1. Use the preview service with public URLs and note its generic demo-mode response. Treat that response as a placeholder, not evidence that the fetch reached the target.\n\n2. Preview http://169.254.169.254/latest/meta-data/iam/security-credentials/. The response differs from demo mode and returns the role name poctf-service-role.\n\n3. Request http://169.254.169.254/latest/meta-data/iam/security-credentials/poctf-service-role. Parse the credentials JSON and read AccessKeyId; it contains POCTF{84.1815.c111cc4f20d8f05f.XWSAXQUMTCQ3AJWE5A4UTSQY7}. Other credential fields are unnecessary and are omitted.\n\n4. Submit the flag to /challenges/the-interior-route/submit. The endpoint returns correct: true."
+images = [
+  { src = "assets/writeups/poctf/interior-route-evidence-imds-role.png", alt = "Preview service returning the IAM role name from the metadata endpoint.", caption = "This confirms the SSRF path to metadata; the image does not show role credentials." },
+]
+
+[[sections]]
 heading = "Defensive takeaways"
 text = "Constrain outbound connections at the application and network layers, block private and link-local destinations, and re-check redirect targets. Require IMDSv2 where available and give the instance only the permissions it needs."

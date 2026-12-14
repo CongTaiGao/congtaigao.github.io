@@ -26,5 +26,12 @@ heading = "Result and cleanup"
 text = "The controlled lab investigation ultimately reached the challenge result, which the checker accepted. The original notes report that temporary accounts and plugin artifacts created during testing were removed afterward. This result is specific to the CTF environment."
 
 [[sections]]
+heading = "Solution steps"
+text = "1. Identify WordPress version 6.9.4 from the version parameter on WordPress assets. Read robots.txt and inspect wp-config.php.bak for the wp_ table prefix.\n\n2. Send an empty POST to /wp-json/batch/v1. The 207 Multi-Status response confirms the unauthenticated REST batch endpoint is active.\n\n3. Use a malformed subrequest path such as ///. Its validation error is added without a matching handler entry, so nested batch dispatch can route a later request through a different handler.\n\n4. Carry author_exclude through that route confusion into the posts controller. It reaches WP_Query's author__not_in SQL clause as an unsafe scalar. A read-only UNION probe confirms the live database is wordpress. The draft titled flag and option rivets_flag are decoys.\n\n5. Continue from SQL injection through the supplied wp2shell proof of concept: it creates a temporary administrator and token-gated plugin, then runs /readflag inside the container. The output is TUCTF{n0b0dy_upd4t3d_th3_r0b0t1cs_bl0g}; CTFd accepted it.\n\n6. Remove the temporary wp2 user and plugin artifacts. The source notes say the plugin URL returned 404 and the follow-up check found no oembed_cache record to remove.\n\nThe challenge documents the route-confusion issue as CVE-2026-63030 and the author__not_in SQL injection as CVE-2026-60137. For the affected 6.9 branch, the source recommends updating to at least 6.9.5."
+images = [
+  { src = "assets/writeups/tuctf/stale-press-evidence-sql-output.png", alt = "SQL injection response displaying a draft record from the WordPress database.", caption = "The response confirms that a non-public database record was returned." },
+]
+
+[[sections]]
 heading = "Defensive takeaways"
 text = "Update WordPress to a fixed release, remove publicly accessible configuration backups, and limit unnecessary anonymous access to administrative APIs. Review unexpected accounts, plugins, and administrative activity after an incident."

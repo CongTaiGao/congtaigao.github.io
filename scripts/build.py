@@ -55,7 +55,22 @@ def render_sections(sections):
             for paragraph in section["text"].split("\n\n")
             if paragraph.strip()
         )
-        markup.append(f"<section><h2>{escape(section['heading'])}</h2>{paragraphs}</section>")
+        figures = []
+        for figure in section.get("images", []):
+            image_path = Path(figure["src"])
+            resolved_image = (ROOT / image_path).resolve()
+            writeup_root = (ROOT / "assets" / "writeups").resolve()
+            if not resolved_image.is_relative_to(writeup_root) or not resolved_image.is_file():
+                raise ValueError(f"Section image must exist in assets/writeups: {figure['src']}")
+            alt = escape(figure["alt"], quote=True)
+            caption = escape(figure.get("caption", figure["alt"]))
+            figures.append(
+                f'<figure class="article-figure"><img src="../../{escape(image_path.as_posix(), quote=True)}" '
+                f'alt="{alt}" loading="lazy"><figcaption>{caption}</figcaption></figure>'
+            )
+        markup.append(
+            f"<section><h2>{escape(section['heading'])}</h2>{paragraphs}{''.join(figures)}</section>"
+        )
     return "\n".join(markup)
 
 

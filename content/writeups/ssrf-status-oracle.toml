@@ -27,5 +27,12 @@ heading = "Result and significance"
 text = "The challenge value could be determined from those status differences. The important observation is that a response can leak internal state through its status alone. The recovered value is not included."
 
 [[sections]]
+heading = "Solution steps"
+text = "1. Send a public URL to POST /challenges/the-logic-inside/_app/api/preview as JSON. It returns ok and upstream_status while hiding the upstream response body.\n\n2. Test http://127.0.0.1:9001/, http://localhost:9001/, and http://127.1:9001/; the hostname filter blocks them.\n\n3. The unsigned IPv4 integer 2130706433 represents 127.0.0.1. Previewing http://2130706433:9001/ returns upstream status 200, showing that the filter does not normalize this spelling before the HTTP client connects.\n\n4. Request http://2130706433:9001/flag?guess=<prefix> through the preview endpoint. The internal service returns 200 for a correct prefix, 404 for an incorrect one, and 400 for an empty guess. At each position, test only 0123456789abcdef and keep the character that returns 200.\n\n5. After 16 positions, the answer is fe63126ef1eb9da0. Submit the bare nonce; do not wrap it in a POCTF marker."
+images = [
+  { src = "assets/writeups/poctf/logic-inside-evidence-nonce-oracle.png", alt = "Preview service returning HTTP 200 for the recovered nonce.", caption = "The status oracle confirms the nonce used in the request." },
+]
+
+[[sections]]
 heading = "Defensive takeaways"
 text = "Resolve and normalize destinations before connection, deny loopback, private, and link-local addresses at the network layer, and validate every redirect. Return consistent failure information when callers should not learn about internal services."

@@ -26,5 +26,13 @@ heading = "Result"
 text = "The organizer dashboard returned the challenge flag, and the checker accepted it. The session value itself is excluded from this public account. The selected image shows the public homepage rather than a captured request."
 
 [[sections]]
+heading = "Solution steps"
+text = "1. Read the October Infrastructure Update article on the SuperSync portal. It describes request replay and points to /support/replay.\n\n2. Open /support/replay without signing in. The console lists ticket 4418, Conference dashboard inaccessible, under Organizer Tools.\n\n3. Inspect the ticket's captured requests. They show organizer_jane signing in and then visiting /organizer/dashboard. A later request contains a still-valid summit_session cookie.\n\n4. Replay a request to /organizer/dashboard with the captured cookie. The dashboard identifies organizer_jane; Organizer Notes contains TUCTF{D0yousupp0rtr0b0t$}. The checker accepted the flag. The cookie value is not included here."
+images = [
+  { src = "assets/writeups/tuctf/supersync-evidence-replay-console.png", alt = "Support Replay Console listing ticket 4418.", caption = "Ticket 4418 provides the request sequence to investigate." },
+  { src = "assets/writeups/tuctf/supersync-evidence-accepted.png", alt = "TUCTF checker confirming the SuperSync solution.", caption = "The challenge checker accepted the result." },
+]
+
+[[sections]]
 heading = "Defensive takeaways"
 text = "Require authentication and authorization on support consoles and ticket records. Remove session and authorization values before storing or displaying captures, revoke any exposed sessions, and limit retention and access to diagnostic data."

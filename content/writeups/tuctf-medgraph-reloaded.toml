@@ -26,5 +26,12 @@ heading = "Result"
 text = "The nested response exposed another patient's note containing the challenge flag. CTFd showed the challenge as solved; the confirmation screenshot was taken after the instance had expired."
 
 [[sections]]
+heading = "Solution steps"
+text = "1. Sign in with the challenge-provided demo account. Inspect the dashboard JavaScript and find its POST request to /graphql.\n\n2. Run GraphQL introspection on Query. The root fields include userData, patient, allPatients, doctor, and allDoctors. Inspect SpecialistType and PatientType for patients and caseNotes.\n\n3. Request allPatients with caseNotes. The API returns Access denied: the patient directory is restricted.\n\n4. Follow the demo user's own referral to its specialist, then request the specialist's patients and their caseNotes. This nested route returns records blocked by the direct directory resolver.\n\n5. One caseNotes value contains TUCTF{r00t_ch3cks_d0nt_c0v3r_th3_br4nch3s}. CTFd recorded the challenge as solved; the confirmation screenshot was taken after the instance expired."
+images = [
+  { src = "assets/writeups/tuctf/medgraph-evidence-introspection.png", alt = "GraphQL introspection result listing the root Query fields.", caption = "Introspection reveals the resolvers to inspect next." },
+]
+
+[[sections]]
 heading = "Defensive takeaways"
 text = "Enforce object-level authorization on every resolver that returns a patient record, including nested relationship fields. Limit returned fields and add tests for equivalent direct and nested access paths."

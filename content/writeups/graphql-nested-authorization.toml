@@ -27,5 +27,12 @@ heading = "Result and significance"
 text = "The challenge data confirmed that a restricted field was exposed through a different path in the schema. The issue was not schema visibility alone: the relevant boundary failed when the server resolved nested objects and fields."
 
 [[sections]]
+heading = "Solution steps"
+text = "1. Sign in and open GraphiQL. The sample query identifies the session as user_1815 with role MEMBER. Introspection shows Query.user(id) is intended to expose only the caller, User has privateNotes, and Team.members returns User objects.\n\n2. Query the current user's team and members. The result includes researcher_1815 and admin_1815 in Research Team 1815.\n\n3. Add privateNotes to the nested selection under team.members. The admin_1815 note is returned even though the direct user-by-ID route is restricted.\n\n4. The administrator's note contains POCTF{81.1815.5HG7H7OIISY7SBTB.JQSC6RCY2H2FKJ26747330ZLGD}. The source notes record the application response but no separate scoreboard submission."
+images = [
+  { src = "assets/writeups/poctf/shape-of-query-evidence-private-notes.png", alt = "GraphQL members query returning the admin account privateNotes field.", caption = "The nested resolver exposes an unprotected privateNotes field." },
+]
+
+[[sections]]
 heading = "Defensive takeaways"
 text = "Apply the same object and field authorization regardless of the path through the schema. Test direct lookups, lists, and nested relationships for both permitted and forbidden identities. Avoid returning sensitive fields merely because the parent object is visible."

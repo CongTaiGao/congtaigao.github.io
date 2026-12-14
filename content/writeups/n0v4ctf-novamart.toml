@@ -27,5 +27,12 @@ heading = "Result"
 text = "The cart total fell below the wallet balance, checkout returned the challenge flag, and the checker awarded 100 points. The evidence supports a race in the redemption workflow rather than an ordinary second use of the coupon."
 
 [[sections]]
+heading = "Solution steps"
+text = "1. Start a session with username Po. It begins with $9,900 while the FLAG (VIP item) costs $10,000. Inspect the HTML comment to find coupon ILOVENVR99. JavaScript sends it to POST /apply_coupon and buys the item with POST /buy/flag.\n\n2. Apply the coupon once. The item price drops to $9,901, still one dollar too high. A second sequential request is rejected as already used.\n\n3. In the same session, send four POST requests to /apply_coupon concurrently with coupon ILOVENVR99. Three requests succeed before the used state is recorded; one is rejected. Successful responses show prices $9,802, $9,703, and $9,901.\n\n4. POST /buy/flag in that session. The response returns NVR{T0i_Th1ch_C0up0n_R4c3_C0nd1t10n!}; the checker confirmed Correct! +100 points."
+images = [
+  { src = "assets/writeups/n0v4ctf-2026/novamart-evidence-race-result.png", alt = "Responses from concurrent coupon redemption requests.", caption = "The mixed success and failure results expose a race in coupon redemption." },
+]
+
+[[sections]]
 heading = "Defensive takeaways"
 text = "Perform the eligibility check, redemption, and cart update in one database transaction. Enforce the one-use invariant with an appropriate constraint, and include concurrent submissions in regression checks."
