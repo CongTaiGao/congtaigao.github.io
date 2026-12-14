@@ -1,0 +1,18 @@
+title = "Stale Press ? Outdated WordPress Components"
+date = 2026-12-14
+collection = "tuctf"
+summary = "An outdated WordPress installation exposed multiple weaknesses across request handling and data access."
+image = "assets/writeups/tuctf/stale-press.png"
+image_alt = "The robotics club blog and its website maintenance notice."
+
+[[sections]]
+heading = "Challenge"
+text = "The challenge presented a robotics club site running an outdated WordPress installation. A maintenance notice suggested that updates had been delayed."
+
+[[sections]]
+heading = "Finding and result"
+text = "The investigation identified weaknesses in request handling and database access that could be combined to cross an administrative boundary. The challenge result was accepted. Temporary artifacts created during the investigation were removed afterward."
+
+[[sections]]
+heading = "Defensive lessons"
+text = "Keep WordPress and its components patched, restrict administrative access, and monitor for unexpected accounts, plugins, and changes. Review backups and remove configuration copies from web-accessible paths."

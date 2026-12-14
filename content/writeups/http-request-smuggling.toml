@@ -1,0 +1,15 @@
+title = "Between the Lines: HTTP Request Smuggling"
+date = 2026-11-13
+collection = "pointoverflowctf"
+summary = "The proxy and backend disagreed about request boundaries, undermining an access check."
+
+image = "assets/writeups/poctf/between-the-lines.png"
+image_alt = "Between the Lines challenge briefing."
+
+[[sections]]
+heading = "Finding"
+text = "The frontend and backend did not agree on the end of a request. As a result, the frontend’s access decision did not apply to everything the backend interpreted."
+
+[[sections]]
+heading = "Defensive lessons"
+text = "Reject ambiguously framed traffic at the edge, align parsing behavior across the request path, and require authorization at the backend for protected routes. Include malformed framing in integration checks between the proxy and application."

@@ -1,0 +1,18 @@
+title = "SuperSync ? Exposed Support Session Data"
+date = 2026-12-14
+collection = "tuctf"
+summary = "An unauthenticated support console exposed recorded request data containing a session credential."
+image = "assets/writeups/tuctf/supersync.png"
+image_alt = "The SuperSync conference portal homepage."
+
+[[sections]]
+heading = "Challenge"
+text = "SuperSync presented a conference information portal with a separate support replay console."
+
+[[sections]]
+heading = "Finding and result"
+text = "The support console allowed unauthenticated access to recorded requests. A capture contained a session credential, demonstrating how access to diagnostic data could expose privileged functionality. The challenge checker accepted the result."
+
+[[sections]]
+heading = "Defensive lessons"
+text = "Require authentication and authorization for support tools. Exclude session credentials from captured logs, rotate exposed sessions, and restrict how long diagnostic records are retained."

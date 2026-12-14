@@ -1,0 +1,6 @@
+/dist/
+/.portfolio-*/
+__pycache__/
+.venv/
+.DS_Store
+Thumbs.db

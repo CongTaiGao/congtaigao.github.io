@@ -1,0 +1,15 @@
+title = "The Poisoned Well: Web Cache Poisoning"
+date = 2026-11-08
+collection = "pointoverflowctf"
+summary = "A shared cache served metadata generated from a request attribute outside the cache key."
+
+image = "assets/writeups/poctf/the-poisoned-well.png"
+image_alt = "The Poisoned Well challenge briefing."
+
+[[sections]]
+heading = "Finding"
+text = "The response varied with request data that the cache did not use when deciding whether two requests were equivalent. This meant one visitor’s response could change the metadata delivered to other visitors."
+
+[[sections]]
+heading = "Defensive lessons"
+text = "Build canonical URLs from trusted configuration. Cache only responses safe to share with all callers for a given key, and check that any meaningful variation is represented in the cache configuration."

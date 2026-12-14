@@ -1,0 +1,15 @@
+title = "PHP RCE — Unsafe Fetching and File Inclusion"
+date = 2026-11-29
+collection = "n0v4ctf"
+summary = "A remote fetcher and an internal file-handling component created a shared trust boundary."
+
+image = "assets/writeups/n0v4ctf-2026/php-rce-brief.png"
+image_alt = "The Webfetch Image Diagnostic Tool form."
+
+[[sections]]
+heading = "Finding"
+text = "The resource diagnostic tool retrieved user-selected URLs on the server. An internal PHP component accepted unsafe file inclusion input. Together these weaknesses exposed functionality that the public interface was intended to keep isolated."
+
+[[sections]]
+heading = "Defensive lessons"
+text = "Allow only required outbound destinations and enforce the same policy for redirects. Isolate internal components from public-facing fetchers and map identifiers to approved files instead of accepting arbitrary paths."

@@ -1,0 +1,19 @@
+title = "Rogue Synthesis: Investigating Suspicious Editor Activity"
+date = 2026-11-22
+collection = "google-secops"
+summary = "Network, process, and file records linked a fake editor extension to credential access and a later CI change."
+
+image = "assets/writeups/ai-assisted-abuse.svg"
+image_alt = "Diagram of the investigation from the editor extension to CI changes."
+
+[[sections]]
+heading = "Evidence"
+text = "I compared network events from the developer workstation with process launches and file creation. The timeline linked the suspicious extension to unusual API traffic and staged files. Later evidence showed cloud credential access and a change to the CI environment."
+
+[[sections]]
+heading = "Assessment"
+text = "The API traffic alone could have looked like normal developer activity. Comparing it with process ancestry, file creation, and repository changes made the activity more meaningful."
+
+[[sections]]
+heading = "Defensive lessons"
+text = "Review editor extensions and their publishers, monitor unusual process and credential activity on developer machines, and require review for workflow changes. Prefer short-lived workload identities to stored cloud credentials."

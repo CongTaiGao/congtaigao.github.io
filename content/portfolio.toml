@@ -1,0 +1,64 @@
+name = "Cao Thong Thai"
+initials = "CT"
+headline = "Computer Networks & Cybersecurity"
+github_url = "https://github.com/CongTaiGao"
+university = "Ton Duc Thang University"
+degree = "Computer Networks and Data Communications"
+intro = "I’m a final-year student at Ton Duc Thang University. I work on networking and security labs, build small technical projects, and document what I learn."
+site_description = "Cao Thong Thai’s portfolio featuring networking projects, cybersecurity investigations, and CTF write-ups."
+featured_writeups = [
+    "deceptive-click-investigation",
+    "n0v4ctf-novamart",
+    "graphql-nested-authorization",
+]
+
+[collections]
+tuctf = "TUCTF 2026"
+google-secops = "Google SecOps"
+n0v4ctf = "N0v4CTF 2026"
+pointoverflowctf = "PointOverFlowCTF 2026"
+
+[[about]]
+heading = "Background"
+text = "Hi! I’m Cao Thong Thai, and I go by Po. I’m finishing my degree in Computer Networks and Data Communications at Ton Duc Thang University and pursuing a career in cybersecurity."
+
+[[about]]
+heading = "How I work"
+text = "I enjoy figuring out how systems behave, tracing unexpected results back to their cause, and writing down the evidence so someone else can follow my reasoning. My projects include simulated networks, containerized services, and a study of anomaly detection."
+
+[[about]]
+heading = "Learning outside class"
+text = "I practice through TryHackMe, Hack The Box, and CTF events. I’ve also worked through Google SecOps investigations to get better at correlating evidence across identity, endpoint, and network logs."
+
+[[skills]]
+heading = "Networking & systems"
+items = ["Linux", "Mininet", "Open vSwitch", "FRRouting"]
+
+[[skills]]
+heading = "Security & analysis"
+items = ["Google SecOps", "Burp Suite", "Log analysis", "CTF labs"]
+
+[[skills]]
+heading = "Development tools"
+items = ["Python", "Docker", "Git", "GitHub"]
+
+[[projects]]
+name = "Web Request Anomaly Detection"
+context = "Thesis project · Team research"
+description = "Co-developed a study comparing a convolutional autoencoder with other approaches for detecting anomalous web requests. The project examines how model choices affect the separation between normal and anomalous traffic."
+tools = ["Python", "Autoencoders", "Anomaly detection"]
+url = "https://github.com/CongTaiGao/Project-IDS-using-DeepLearning"
+
+[[projects]]
+name = "Metro Ethernet and MPLS Lab"
+context = "Network design · Simulation"
+description = "A simulated provider network that connects three branch offices using MPLS L3VPN. The lab compares connectivity, latency, jitter, and throughput across the branch designs."
+tools = ["Mininet", "Open vSwitch", "FRRouting"]
+url = "https://github.com/CongTaiGao/Mininet-MetroEthernetMAN"
+
+[[projects]]
+name = "MiniCloud Simulation"
+context = "Infrastructure · Lab"
+description = "A containerized cloud lab that brings together web services, storage, identity, and monitoring in one environment."
+tools = ["Docker", "Flask", "MySQL", "Prometheus"]
+url = "https://github.com/CongTaiGao/minicloud-simulation"

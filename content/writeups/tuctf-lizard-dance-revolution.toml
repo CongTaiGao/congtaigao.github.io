@@ -1,0 +1,18 @@
+title = "Lizard Dance Revolution ? Analyzing a Rhythm Game"
+date = 2026-12-14
+collection = "tuctf"
+summary = "A rhythm game challenge used live game state and a score threshold to determine its result."
+image = "assets/writeups/tuctf/lizard-dance-revolution.png"
+image_alt = "The Lizard Dance Revolution start screen and score target."
+
+[[sections]]
+heading = "Challenge"
+text = "The game presented four lanes and required a score of one million points. Game state included the score, combo, multiplier, and the position of moving objects."
+
+[[sections]]
+heading = "Investigation and result"
+text = "I examined how game state and hit events related to the score, then used the state information to complete the challenge. The server reported a score of 1,000,200 and the challenge checker accepted the result."
+
+[[sections]]
+heading = "Takeaway"
+text = "The exercise was useful practice in reading event-driven application behavior and distinguishing the client display from server-reported state."

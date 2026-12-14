@@ -1,0 +1,15 @@
+title = "Levitation: JWT Algorithm Confusion"
+date = 2026-11-13
+collection = "pointoverflowctf"
+summary = "The verifier accepted a signing algorithm incompatible with the intended trust model."
+
+image = "assets/writeups/poctf/the-apparatus-levitation.png"
+image_alt = "The Apparatus, Levitation challenge briefing."
+
+[[sections]]
+heading = "Finding"
+text = "The service trusted claims after validating a token under a different signing method than intended. Role-based authorization inherited that mistake because it relied on the verifier’s result."
+
+[[sections]]
+heading = "Defensive lessons"
+text = "Pin the permitted algorithm and key type in service configuration. Reject tokens outside that policy and verify issuer, audience, and expiration before trusting claims."

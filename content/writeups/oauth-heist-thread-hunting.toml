@@ -1,0 +1,19 @@
+title = "OAuth Heist: Investigating a Cloud Account Takeover"
+date = 2026-11-22
+collection = "google-secops"
+summary = "Workspace and endpoint logs connected a phishing incident with identity changes, database access, and an outbound transfer."
+
+image = "assets/writeups/oauth-heist.svg"
+image_alt = "Diagram connecting identity events, document access and outbound activity."
+
+[[sections]]
+heading = "Evidence"
+text = "I correlated sign-ins and MFA changes with OAuth grants, mailbox activity, document access, and endpoint events. The events showed an export on the endpoint followed by a network transfer of an archive."
+
+[[sections]]
+heading = "Assessment"
+text = "The incident became clearer when identity, mail, and data access were considered together. Identity logs explained how the account state changed. The endpoint and network records helped distinguish data access from an actual transfer."
+
+[[sections]]
+heading = "Defensive lessons"
+text = "Review new OAuth grants and MFA changes together after anomalous sign-ins. Prioritize unusually broad mail permissions, revoke suspicious grants during containment, and confirm the scope of any transfer against egress logs."

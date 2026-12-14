@@ -1,0 +1,15 @@
+title = "No Structure Required: NoSQL Injection"
+date = 2026-11-13
+collection = "pointoverflowctf"
+summary = "The login and data-access paths accepted structured input where simple values were expected."
+
+image = "assets/writeups/poctf/no-structure-required.png"
+image_alt = "No Structure Required challenge briefing."
+
+[[sections]]
+heading = "Finding"
+text = "The application failed to enforce the shape of login inputs. It also exposed more data-selection flexibility than a client needed. In both cases the application granted input influence beyond the interface’s intended contract."
+
+[[sections]]
+heading = "Defensive lessons"
+text = "Validate types before constructing database queries, and keep collection and field choices under server control. Test that objects and arrays are rejected when the form expects strings."

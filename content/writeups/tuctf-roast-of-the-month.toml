@@ -1,0 +1,18 @@
+title = "Roast of the Month ? Missing Object Authorization"
+date = 2026-12-14
+collection = "tuctf"
+summary = "A private recipe became accessible through information exposed by a related review."
+image = "assets/writeups/tuctf/roast-of-the-month.png"
+image_alt = "The Roast of the Month Club homepage."
+
+[[sections]]
+heading = "Challenge"
+text = "A public coffee recipe site listed recipes and community uploads. Some records were intended to be private."
+
+[[sections]]
+heading = "Finding and result"
+text = "I followed the relationship between a review and its recipe and found that the recipe access path did not enforce the same privacy boundary. The checker accepted the challenge result."
+
+[[sections]]
+heading = "Defensive lessons"
+text = "Check permissions for every requested object and associated record. Unpredictable identifiers can reduce guessing, but they do not replace authorization checks."

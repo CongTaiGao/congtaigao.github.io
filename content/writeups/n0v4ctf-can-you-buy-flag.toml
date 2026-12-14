@@ -1,0 +1,15 @@
+title = "Can You Buy Flag? — SQL Injection and Checkout Logic"
+date = 2026-11-29
+collection = "n0v4ctf"
+summary = "The store trusted a product lookup and voucher calculation that did not reliably enforce checkout rules."
+
+image = "assets/writeups/n0v4ctf-2026/can-you-buy-flag-brief.png"
+image_alt = "Can You Buy Flag? challenge briefing."
+
+[[sections]]
+heading = "Finding"
+text = "The challenge combined two separate concerns: safe access to product data and correct enforcement of purchase rules. The checkout accepted a price outcome that did not match the item and balance shown in the normal flow."
+
+[[sections]]
+heading = "Defensive lessons"
+text = "Use parameterized queries for product lookups and compute prices, eligibility, and balances from server-owned records. Commit voucher redemption and purchase changes together, and test that rejected purchases leave cart and balance state intact."

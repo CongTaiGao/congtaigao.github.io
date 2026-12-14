@@ -1,0 +1,15 @@
+title = "PyCafe — Template Injection in a Menu Preview"
+date = 2026-11-29
+collection = "n0v4ctf"
+summary = "A drink name was interpreted by the template engine and affected the rendered menu board."
+
+image = "assets/writeups/n0v4ctf-2026/pycafe-menu-form.png"
+image_alt = "The PyCafe custom menu item form."
+
+[[sections]]
+heading = "Finding"
+text = "The menu builder let visitors preview custom drink names. The rendered board showed that input could affect template evaluation, so a filter on names was insufficient to protect the rendering boundary."
+
+[[sections]]
+heading = "Defensive lessons"
+text = "Render names as data within a fixed template. Keep the rendering process least privileged, and test a range of literal text inputs to catch accidental template evaluation."

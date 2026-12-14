@@ -1,0 +1,15 @@
+title = "NovaMart!!! — A Race Condition in Coupon Redemption"
+date = 2026-11-29
+collection = "n0v4ctf"
+summary = "A coupon marked for single use changed the same cart more than once."
+
+image = "assets/writeups/n0v4ctf-2026/novamart-brief.png"
+image_alt = "NovaMart challenge briefing."
+
+[[sections]]
+heading = "Finding"
+text = "The checkout UI indicated that a coupon had already been used, yet the cart recorded multiple price reductions. The different outcomes pointed to a gap between checking coupon eligibility and updating the cart."
+
+[[sections]]
+heading = "Defensive lessons"
+text = "Enforce single redemption through a database constraint and a transaction that covers both the coupon record and the price change. Include concurrent requests in regression tests for any action described as single use."

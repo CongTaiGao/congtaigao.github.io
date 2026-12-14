@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="$description">
+  <meta name="color-scheme" content="light dark">
+  <title>$title</title>
+  <script src="${root}assets/js/theme.js"></script>
+  <link rel="stylesheet" href="${root}assets/css/site.css">
+  <link rel="icon" href="${root}assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-layout">
+      <a class="brand" href="$root" aria-label="$name home">
+        <span class="brand-mark" aria-hidden="true">$initials</span>
+        <span>$name</span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        $navigation
+      </nav>
+      <button class="theme-switch" id="theme-switch" type="button" aria-label="Switch color theme" hidden>
+        <span class="theme-symbol" aria-hidden="true">◐</span>
+        <span class="theme-label">Theme</span>
+      </button>
+    </div>
+  </header>
+  <main class="shell" id="main">
+    $body
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-layout">
+      <span>$name</span>
+      <a href="$github">GitHub</a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,15 @@
+title = "The Interior Route: SSRF to Cloud Metadata"
+date = 2026-11-13
+collection = "pointoverflowctf"
+summary = "A URL preview feature could reach a cloud metadata service from its privileged network position."
+
+image = "assets/writeups/poctf/the-interior-route.png"
+image_alt = "The Interior Route challenge briefing."
+
+[[sections]]
+heading = "Finding"
+text = "The preview performed server-side requests, so it could see resources a visitor’s browser could not access. The returned data confirmed that the fetcher could reach an internal cloud service."
+
+[[sections]]
+heading = "Defensive lessons"
+text = "Isolate the fetcher’s network access, restrict destinations, and prevent it from contacting cloud metadata services. Limit runtime credentials so a fetcher never inherits privileges beyond what its role needs."

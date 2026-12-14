@@ -1,0 +1,18 @@
+title = "MedGraph: Reloaded ? Nested GraphQL Authorization"
+date = 2026-12-14
+collection = "tuctf"
+summary = "A nested relationship returned patient records that were blocked through a direct query."
+image = "assets/writeups/tuctf/medgraph-reloaded.png"
+image_alt = "The MedGraph demo login screen."
+
+[[sections]]
+heading = "Challenge"
+text = "The patient portal exposed a GraphQL API and a demo account. Direct access to the full patient list was restricted."
+
+[[sections]]
+heading = "Finding and result"
+text = "I compared authorization on a direct query with authorization on related fields. A relationship returned records belonging to another patient, demonstrating that checks were inconsistent across access paths. The challenge was marked solved."
+
+[[sections]]
+heading = "Defensive lessons"
+text = "Apply authorization to the underlying records and fields regardless of how a client reaches them. Include nested relationships and alternate paths in access-control tests."

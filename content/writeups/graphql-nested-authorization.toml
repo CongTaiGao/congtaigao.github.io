@@ -1,0 +1,15 @@
+title = "Shape of Query: GraphQL Authorization Bypass"
+date = 2026-11-13
+collection = "pointoverflowctf"
+summary = "A restricted record remained accessible through a related object in the GraphQL graph."
+
+image = "assets/writeups/poctf/the-shape-of-a-query.png"
+image_alt = "The Shape of a Query challenge briefing."
+
+[[sections]]
+heading = "Finding"
+text = "The application restricted direct access to private account data but applied a different decision when resolving the same information through a team relationship. The object and field restrictions needed to hold regardless of which part of the schema returned them."
+
+[[sections]]
+heading = "Defensive lessons"
+text = "Use a shared authorization rule for objects and fields. Cover direct, nested, and list access in tests so a new relationship cannot silently expose data already restricted elsewhere."

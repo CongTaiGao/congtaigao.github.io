@@ -1,0 +1,19 @@
+title = "Deceptive Click: Reconstructing a Multi-Stage Intrusion"
+date = 2026-11-22
+collection = "google-secops"
+summary = "Proxy, endpoint, Kerberos, and file events helped reconstruct an intrusion that began with a fake update."
+
+image = "assets/writeups/deceptive-click.svg"
+image_alt = "Diagram showing the investigation timeline from a lure to file staging."
+
+[[sections]]
+heading = "Evidence"
+text = "I organized the evidence around the browser event, then correlated the time and device with proxy and endpoint records. Process telemetry indicated that code ran in a different process than the initial download would suggest. Kerberos records pointed to a database service, and file-server logs later showed a service identity creating an archive."
+
+[[sections]]
+heading = "Assessment"
+text = "Together the records support a chain from the lure to execution and data staging. An archive on a file server is evidence of staging. It cannot by itself establish that the data left the environment."
+
+[[sections]]
+heading = "Defensive lessons"
+text = "Capture download and process ancestry together, and correlate archive creation with egress events. Review service identities when their database or file-server activity deviates from the jobs they normally run."

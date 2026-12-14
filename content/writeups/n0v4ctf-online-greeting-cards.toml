@@ -1,0 +1,15 @@
+title = "Online Greeting Cards — Server-Side Template Injection"
+date = 2026-11-29
+collection = "n0v4ctf"
+summary = "The preview handled greeting text as template source instead of ordinary content."
+
+image = "assets/writeups/n0v4ctf-2026/online-greeting-cards-brief.png"
+image_alt = "The Send a Wish greeting card form."
+
+[[sections]]
+heading = "Finding"
+text = "The preview evaluated parts of a greeting rather than preserving the submitted text. A keyword filter rejected some input, but did not change how the application passed user content to the renderer."
+
+[[sections]]
+heading = "Defensive lessons"
+text = "Render a fixed template and supply the greeting as an escaped value. Add a regression test that template-like text is displayed literally and that the rendering context exposes only the data the preview needs."

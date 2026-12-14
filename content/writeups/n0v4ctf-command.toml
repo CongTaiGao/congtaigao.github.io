@@ -1,0 +1,15 @@
+title = "Command — Untrusted Input in a User Lookup"
+date = 2026-11-29
+collection = "n0v4ctf"
+summary = "A directory lookup let untrusted search text change the behavior of a server-side command."
+
+image = "assets/writeups/n0v4ctf-2026/command-brief.png"
+image_alt = "Command challenge briefing."
+
+[[sections]]
+heading = "Finding"
+text = "A normal lookup returned the expected directory record. An unexpected response instead revealed operating system process information and showed that the search crossed the boundary between user data and command execution."
+
+[[sections]]
+heading = "Defensive lessons"
+text = "Use a directory API or a database query for lookups. Keep user input out of command strings, apply least privilege to the service, and make sure errors never expose raw command output."

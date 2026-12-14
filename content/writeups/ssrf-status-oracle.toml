@@ -1,0 +1,15 @@
+title = "The Logic Inside: SSRF and a Status Oracle"
+date = 2026-11-13
+collection = "pointoverflowctf"
+summary = "Differences in preview responses revealed information about an internal service."
+
+image = "assets/writeups/poctf/the-logic-inside.png"
+image_alt = "The Logic Inside challenge briefing."
+
+[[sections]]
+heading = "Finding"
+text = "The preview did not need to return a full internal response to reveal information. Differences in response status were enough to signal how the fetcher’s internal request had been handled."
+
+[[sections]]
+heading = "Defensive lessons"
+text = "Enforce outbound restrictions at the network layer and validate resolved destinations at connection time. Return consistent errors for denied requests so public callers do not learn about internal services."
