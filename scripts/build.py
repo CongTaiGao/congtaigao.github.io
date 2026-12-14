@@ -83,13 +83,14 @@ def render_page(output, profile, path, body, title, active=None, description=Non
         navigation.append(f'<a href="{root}{route}"{current}>{label}</a>')
 
     site_name = escape(profile["name"])
+    site_title = escape(profile["site_title"])
     html = render(
         "base",
-        title=f"{escape(title)} | {site_name}" if title else site_name,
+        title=f"{escape(title)} | {site_title}" if title else site_title,
         description=escape(description or profile["site_description"]),
         root=root,
         name=site_name,
-        initials=escape(profile["initials"]),
+        site_title=site_title,
         github=escape(profile["github_url"]),
         navigation="\n        ".join(navigation),
         body=body,
